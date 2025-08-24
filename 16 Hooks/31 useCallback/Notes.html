@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>React useCallback Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-100 font-sans p-6">
+    <div
+      class="max-w-4xl mx-auto bg-white rounded-xl shadow-md overflow-hidden p-6 space-y-8"
+    >
+      <!-- Header -->
+      <header class="text-center mb-8">
+        <h1 class="text-3xl font-bold text-indigo-700 mb-2">
+          Understanding React's
+          <code class="bg-indigo-100 px-2 py-1 rounded">useCallback</code> Hook
+        </h1>
+        <p class="text-gray-600">
+          Optimize your React components by memoizing functions
+        </p>
+      </header>
+
+      <!-- What is useCallback? -->
+      <section class="bg-blue-50 p-6 rounded-lg">
+        <h2 class="text-2xl font-semibold text-blue-800 mb-4 flex items-center">
+          <span class="mr-2">🔍</span> What is useCallback?
+        </h2>
+        <p class="mb-4 text-gray-700">
+          <code class="bg-gray-200 px-2 py-1 rounded">useCallback</code> is a
+          React Hook that memoizes (caches) a function between re-renders of
+          your component. It returns a memoized version of the callback function
+          that only changes if one of the dependencies has changed.
+        </p>
+        <div class="bg-gray-800 text-green-400 p-4 rounded-lg overflow-x-auto">
+          <pre><code>const memoizedFunction = useCallback(() => {
+  // do something
+}, [dependencies]);</code></pre>
+        </div>
+      </section>
+
+      <!-- Why is it needed? -->
+      <section class="bg-red-50 p-6 rounded-lg">
+        <h2 class="text-2xl font-semibold text-red-800 mb-4 flex items-center">
+          <span class="mr-2">🚨</span> Why is it needed?
+        </h2>
+        <div class="mb-4">
+          <h3 class="text-xl font-medium text-red-700 mb-2">❓ The problem:</h3>
+          <p class="text-gray-700">
+            In React, when your component re-renders, all the functions inside
+            it get re-created — even if they do the same thing.
+          </p>
+        </div>
+        <div class="bg-red-100 border-l-4 border-red-500 p-4 mb-4">
+          <p class="text-red-700 font-medium">This becomes a problem when:</p>
+          <ul class="list-disc pl-5 mt-2 space-y-1">
+            <li>You're passing those functions to child components</li>
+            <li>
+              The child is wrapped with
+              <code class="bg-gray-200 px-1 py-0.5 rounded">React.memo</code>
+            </li>
+          </ul>
+          <p class="mt-2 text-red-700">
+            But functions are objects in JS ➝ So a new function means new memory
+            reference ➝ The prop is considered changed ➝ Child re-renders 😵‍💫
+          </p>
+        </div>
+      </section>
+
+      <!-- Real-life analogy -->
+      <section class="bg-yellow-50 p-6 rounded-lg">
+        <h2
+          class="text-2xl font-semibold text-yellow-800 mb-4 flex items-center"
+        >
+          <span class="mr-2">🤯</span> Real-life analogy
+        </h2>
+        <div class="flex items-start">
+          <div
+            class="bg-yellow-100 p-4 rounded-lg border border-yellow-200 flex-1"
+          >
+            <p class="font-medium mb-2">Without useCallback:</p>
+            <p>
+              You're giving someone a To-Do list (function). Every time you say,
+              "Hey, here's your list," even if the tasks are the same, you write
+              it again. The person thinks it's a new list, so they redo
+              everything. 🌀
+            </p>
+          </div>
+          <div class="mx-4 my-auto text-2xl">→</div>
+          <div
+            class="bg-green-100 p-4 rounded-lg border border-green-200 flex-1"
+          >
+            <p class="font-medium mb-2">With useCallback:</p>
+            <p>
+              You give them the same paper unless something actually changes.
+              They only redo tasks when the list actually changes.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Code Example: Problem -->
+      <section class="bg-purple-50 p-6 rounded-lg">
+        <h2
+          class="text-2xl font-semibold text-purple-800 mb-4 flex items-center"
+        >
+          <span class="mr-2">🧪</span> The Problem in Code (WITHOUT useCallback)
+        </h2>
+        <div
+          class="bg-gray-800 text-green-400 p-4 rounded-lg overflow-x-auto mb-4"
+        >
+          <pre><code>import React, { useState, memo } from "react";
+
+const Child = memo(({ onAction }) => {
+  console.log("👶 Child re-rendered");
+  return &lt;button onClick={onAction}>Do Something&lt;/button>;
+});
+
+export default function App() {
+  const [count, setCount] = useState(0);
+
+  const doSomething = () => {
+    console.log("Doing something");
+  };
+
+  return (
+    &lt;div>
+      &lt;Child onAction={doSomething} />
+      &lt;button onClick={() => setCount(count + 1)}>Increase Count&lt;/button>
+    &lt;/div>
+  );
+}</code></pre>
+        </div>
+        <div class="bg-purple-100 p-4 rounded-lg">
+          <p class="text-purple-800">
+            Every time you click "Increase Count," the parent App re-renders.
+            Since
+            <code class="bg-gray-200 px-1 py-0.5 rounded">doSomething</code> is
+            re-created, Child re-renders too. Even though Child didn't need to —
+            that's wasted work.
+          </p>
+        </div>
+      </section>
+
+      <!-- Code Example: Solution -->
+      <section class="bg-green-50 p-6 rounded-lg">
+        <h2
+          class="text-2xl font-semibold text-green-800 mb-4 flex items-center"
+        >
+          <span class="mr-2">✅</span> Fix with useCallback
+        </h2>
+        <div
+          class="bg-gray-800 text-green-400 p-4 rounded-lg overflow-x-auto mb-4"
+        >
+          <pre><code>import React, { useState, useCallback, memo } from "react";
+
+const Child = memo(({ onAction }) => {
+  console.log("✅ Child re-rendered only when needed");
+  return &lt;button onClick={onAction}>Do Something&lt;/button>;
+});
+
+export default function App() {
+  const [count, setCount] = useState(0);
+
+  const doSomething = useCallback(() => {
+    console.log("Doing something");
+  }, []); // no dependencies — never changes
+
+  return (
+    &lt;div>
+      &lt;Child onAction={doSomething} />
+      &lt;button onClick={() => setCount(count + 1)}>Increase Count&lt;/button>
+    &lt;/div>
+  );
+}</code></pre>
+        </div>
+        <div class="bg-green-100 p-4 rounded-lg">
+          <p class="text-green-800 font-medium">Now:</p>
+          <ul class="list-disc pl-5 mt-2 space-y-1">
+            <li>
+              <code class="bg-gray-200 px-1 py-0.5 rounded">doSomething</code>
+              has the same memory reference
+            </li>
+            <li>React knows the function didn't change</li>
+            <li>So Child won't re-render unless needed</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- How it works -->
+      <section class="bg-indigo-50 p-6 rounded-lg">
+        <h2
+          class="text-2xl font-semibold text-indigo-800 mb-4 flex items-center"
+        >
+          <span class="mr-2">⚙️</span> How useCallback works behind the scenes
+        </h2>
+        <p class="mb-4 text-gray-700">Imagine React does this:</p>
+        <div
+          class="bg-gray-800 text-green-400 p-4 rounded-lg overflow-x-auto mb-4"
+        >
+          <pre><code>if (dependenciesDidNotChange) {
+  return oldFunction;
+} else {
+  return newFunction;
+}</code></pre>
+        </div>
+        <p class="text-gray-700">
+          It's like a smart cache for functions. React stores your function in
+          memory and gives you the same version unless dependencies change.
+        </p>
+      </section>
+
+      <!-- When to use it -->
+      <section class="bg-teal-50 p-6 rounded-lg">
+        <h2 class="text-2xl font-semibold text-teal-800 mb-4 flex items-center">
+          <span class="mr-2">✅</span> When should you use useCallback?
+        </h2>
+        <ul class="list-disc pl-5 space-y-2 text-gray-700">
+          <li>When passing functions to memoized child components</li>
+          <li>When you care about performance optimizations</li>
+          <li>
+            When your function is heavy and shouldn't be re-created
+            unnecessarily
+          </li>
+        </ul>
+        <div class="mt-4 bg-yellow-100 border-l-4 border-yellow-500 p-4">
+          <p class="text-yellow-800 font-medium">❗ But don't overuse it!</p>
+          <p class="mt-1">
+            For simple components, it's not needed. Only optimize when you have
+            measurable performance issues.
+          </p>
+        </div>
+        <!-- Add this section after the "How it works" section and before the "When to use it" section -->
+
+        <div class="max-w-4xl mx-auto space-y-8">
+          <!-- Main Header -->
+          <h1 class="text-3xl font-bold text-gray-800 border-b pb-2">
+            useCallBack example of : <strong>ToDo List</strong>
+          </h1>
+
+          <!-- Parent Component Section -->
+          <section class="bg-white rounded-lg shadow-md p-6">
+            <h2 class="text-xl font-bold text-gray-700 mb-4">
+              Parent Component (MakeTodo.js)
+            </h2>
+
+            <div class="mb-6">
+              <h3 class="text-lg font-semibold text-gray-600 mb-2">
+                Implementation:
+              </h3>
+              <pre
+                class="bg-gray-800 text-gray-100 p-4 rounded-md overflow-x-auto text-sm"
+              >
+                <code>
+      import { useState, useCallback, useMemo } from 'react';
+      import TodoList from './TodoList';
+      
+      const MakeTodo = () => {
+        const [todos, setTodos] = useState(['Learn React']);
+        const [text, setText] = useState('');
+      
+        // Memoized function to add a todo
+        const addTodo = useCallback(() => {
+          setTodos((prev) => [...prev, text]);
+        }, [text]);
+      
+        // Memoize the todos array to prevent unnecessary re-renders
+        const memoizedTodos = useMemo(() => todos, [todos]);
+      
+        return (
+          &lt;div&gt;
+            &lt;input
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              placeholder="Typing here won't re-render TodoList"
+            /&gt;
+            &lt;TodoList todos={memoizedTodos} addTodo={addTodo} /&gt;
+          &lt;/div&gt;
+        );
+      };
+      
+      export default MakeTodo;
+                </code>
+              </pre>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="p-4 bg-blue-50 rounded-lg border border-blue-100">
+                <h4 class="font-medium text-blue-800">
+                  useCallback Optimization
+                </h4>
+                <p class="text-gray-700 mt-1">
+                  <span class="font-mono bg-gray-200 px-1 rounded"
+                    >addTodo</span
+                  >
+                  is memoized to maintain referential equality between renders
+                  when
+                  <span class="font-mono bg-gray-200 px-1 rounded">text</span>
+                  hasn't changed.
+                </p>
+              </div>
+
+              <div class="p-4 bg-purple-50 rounded-lg border border-purple-100">
+                <h4 class="font-medium text-purple-800">
+                  useMemo Optimization
+                </h4>
+                <p class="text-gray-700 mt-1">
+                  <span class="font-mono bg-gray-200 px-1 rounded"
+                    >memoizedTodos</span
+                  >
+                  prevents child re-renders when the array reference would
+                  otherwise change unnecessarily.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Child Component Section -->
+          <section class="bg-white rounded-lg shadow-md p-6">
+            <h2 class="text-xl font-bold text-gray-700 mb-4">
+              Child Component (TodoList.js)
+            </h2>
+
+            <div class="mb-6">
+              <h3 class="text-lg font-semibold text-gray-600 mb-2">
+                Implementation:
+              </h3>
+              <pre
+                class="bg-gray-800 text-gray-100 p-4 rounded-md overflow-x-auto text-sm"
+              >
+                <code>
+      import { memo } from 'react';
+      
+      // eslint-disable-next-line react/display-name
+      const TodoList = memo(({ todos, addTodo }) => {
+        console.log('🧠 TodoList rendered');
+        return (
+          &lt;div&gt;
+            {todos.map((todo, i) => (
+              &lt;p key={i}&gt;✅ {todo}&lt;/p&gt;
+            ))}
+            &lt;button onClick={addTodo}&gt;➕ Add Todo&lt;/button&gt;
+          &lt;/div&gt;
+        );
+      });
+      
+      export default TodoList;
+                </code>
+              </pre>
+            </div>
+
+            <div class="p-4 bg-green-50 rounded-lg border border-green-100">
+              <h4 class="font-medium text-green-800">memo() Optimization</h4>
+              <p class="text-gray-700 mt-1">
+                The
+                <span class="font-mono bg-gray-200 px-1 rounded">memo</span> HOC
+                prevents re-renders when props are referentially equal. Combined
+                with the parent's optimizations, typing in the input won't
+                trigger child re-renders.
+              </p>
+            </div>
+          </section>
+
+          <!-- Performance Diagram -->
+          <section class="bg-white rounded-lg shadow-md p-6">
+            <h2 class="text-xl font-bold text-gray-700 mb-4">
+              Optimization Flow
+            </h2>
+            <div class="bg-gray-50 p-4 rounded-lg">
+              <div class="flex flex-col items-center space-y-4">
+                <div class="flex items-center">
+                  <div class="bg-blue-100 p-3 rounded-lg shadow-sm">
+                    Parent re-renders on input change
+                  </div>
+                  <div class="mx-4 text-gray-500">→</div>
+                  <div class="bg-green-100 p-3 rounded-lg shadow-sm">
+                    Child skips render
+                  </div>
+                </div>
+                <div class="text-sm text-gray-500 text-center">
+                  (Because todos reference and addTodo function remain the same)
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Best Practices -->
+          <section class="bg-white rounded-lg shadow-md p-6">
+            <h2 class="text-xl font-bold text-gray-700 mb-4">Best Practices</h2>
+            <ul class="list-disc pl-5 space-y-2 text-gray-700">
+              <li>
+                <span class="font-semibold">Combine techniques:</span> Use memo
+                + useCallback + useMemo together for maximum effect
+              </li>
+              <li>
+                <span class="font-semibold">Profile first:</span> Only optimize
+                components that actually need it (verify with React DevTools)
+              </li>
+              <li>
+                <span class="font-semibold">Stable references:</span> Ensure
+                dependencies in useCallback/useMemo don't change unnecessarily
+              </li>
+              <li>
+                <span class="font-semibold">Key warning:</span> The
+                eslint-disable is acceptable here since memo automatically sets
+                displayName
+              </li>
+            </ul>
+          </section>
+        </div>
+        <!-- Dependency Example -->
+        <section class="bg-orange-50 p-6 rounded-lg mt-4">
+          <h2
+            class="text-2xl font-semibold text-orange-800 mb-4 flex items-center"
+          >
+            <span class="mr-2">📝</span> Dependency Example: Todo List
+          </h2>
+
+          <div class="mb-4">
+            <h3 class="text-xl font-medium text-orange-700 mb-2">
+              What's happening in your code:
+            </h3>
+            <p class="text-gray-700 mb-4">
+              When you add
+              <code class="bg-gray-200 px-1 py-0.5 rounded">text</code> as a
+              dependency to useCallback:
+            </p>
+
+            <div
+              class="bg-gray-800 text-green-400 p-4 rounded-lg overflow-x-auto mb-4"
+            >
+              <pre><code>const addTodo = useCallback(() => {
+  setTodos((prev) => [...prev, text]);
+}, [text]);</code></pre>
+            </div>
+
+            <p class="text-gray-700">
+              The function
+              <code class="bg-gray-200 px-1 py-0.5 rounded">addTodo</code>
+              depends on
+              <code class="bg-gray-200 px-1 py-0.5 rounded">text</code>, so
+              whenever
+              <code class="bg-gray-200 px-1 py-0.5 rounded">text</code> changes,
+              <code class="bg-gray-200 px-1 py-0.5 rounded">addTodo</code> gets
+              recreated with the latest value of
+              <code class="bg-gray-200 px-1 py-0.5 rounded">text</code>.
+            </p>
+          </div>
+
+          <div class="bg-orange-100 border-l-4 border-orange-500 p-4 mb-4">
+            <h3 class="text-lg font-medium text-orange-700 mb-2">
+              Problem with no dependency (<code
+                class="bg-gray-200 px-1 py-0.5 rounded"
+                >[]</code
+              >):
+            </h3>
+            <div
+              class="bg-gray-800 text-green-400 p-4 rounded-lg overflow-x-auto mb-2"
+            >
+              <pre><code>const addTodo = useCallback(() => {
+  setTodos((prev) => [...prev, text]);
+}, []);</code></pre>
+            </div>
+            <p class="text-orange-700">
+              <code class="bg-gray-200 px-1 py-0.5 rounded">addTodo</code> is
+              memoized once and never updated again. This means it keeps using
+              the initial value of
+              <code class="bg-gray-200 px-1 py-0.5 rounded">text</code> (which
+              is an empty string
+              <code class="bg-gray-200 px-1 py-0.5 rounded">''</code>).
+            </p>
+          </div>
+
+          <div class="bg-green-100 border-l-4 border-green-500 p-4 mb-4">
+            <h3
+              class="text-lg font-medium text-green-700 mb-2 flex items-center"
+            >
+              <span class="mr-2">🔑</span> Solution:
+            </h3>
+            <p class="text-green-700 mb-2">
+              You should add
+              <code class="bg-gray-200 px-1 py-0.5 rounded">text</code> as a
+              dependency in the useCallback hook:
+            </p>
+            <div
+              class="bg-gray-800 text-green-400 p-4 rounded-lg overflow-x-auto mb-2"
+            >
+              <pre><code>const addTodo = useCallback(() => {
+  setTodos((prev) => [...prev, text]);
+}, [text]);  // Dependency on text</code></pre>
+            </div>
+            <p class="text-green-700">
+              Dependencies tell React to recreate the function whenever any of
+              the values in the array change.
+            </p>
+          </div>
+
+          <div class="bg-blue-100 border-l-4 border-blue-500 p-4">
+            <h3 class="text-lg font-medium text-blue-700 mb-2">
+              Alternative Approach:
+            </h3>
+            <p class="text-blue-700 mb-2">
+              If you don't need memoization (when not passing to memoized
+              children), you can use a regular function:
+            </p>
+            <div
+              class="bg-gray-800 text-green-400 p-4 rounded-lg overflow-x-auto"
+            >
+              <pre><code>const addTodo = () => {
+  setTodos((prev) => [...prev, text]);
+};</code></pre>
+            </div>
+            <p class="text-blue-700 mt-2">
+              This solves the problem without useCallback, but memoization is
+              still helpful for performance optimization.
+            </p>
+          </div>
+        </section>
+        <!-- Function References in React -->
+        <section class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+          <h2
+            class="text-2xl font-semibold text-gray-800 mb-4 flex items-center"
+          >
+            <span class="mr-2">🧠</span> Understanding Function References in
+            React
+          </h2>
+
+          <div class="mb-6">
+            <p class="text-gray-700 mb-4">
+              In React, a
+              <span class="font-semibold">function reference</span> refers to
+              the memory address or pointer to a function. When you pass a
+              function as a prop to a child component or use it inside a
+              component, you're actually passing this reference to the function.
+            </p>
+
+            <div class="flex items-center justify-center my-4">
+              <div class="bg-gray-200 p-4 rounded-lg text-center max-w-md">
+                <p class="font-mono text-sm">function handleClick() { ... }</p>
+                <div class="my-2">↓</div>
+                <p class="text-sm">Memory reference: 0x1024ab3f</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-6">
+            <div>
+              <h3 class="text-xl font-medium text-red-700 mb-3">
+                Without useCallback:
+              </h3>
+              <div class="bg-red-50 p-4 rounded-lg border border-red-200">
+                <p class="text-gray-700 mb-3">
+                  Every time the parent component re-renders, any functions
+                  defined inside it are recreated. This means:
+                </p>
+                <ul class="list-disc pl-5 space-y-1 text-gray-700">
+                  <li>New memory address is created for the same function</li>
+                  <li>The function reference changes</li>
+                  <li>Child components see this as a new prop</li>
+                  <li>This triggers unnecessary re-renders</li>
+                </ul>
+                <div
+                  class="mt-4 bg-gray-800 text-green-400 p-3 rounded-lg overflow-x-auto text-sm"
+                >
+                  <pre><code>function Parent() {
+  const handleClick = () => { ... }; // New reference each render
+  return &lt;Child onClick={handleClick} />;
+}</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <div id="functionRefrence">
+              <h3 class="text-xl font-medium text-green-700 mb-3">
+                With useCallback:
+              </h3>
+              <div class="bg-green-50 p-4 rounded-lg border border-green-200">
+                <p class="text-gray-700 mb-3">
+                  useCallback memoizes the function, preserving its reference
+                  between renders:
+                </p>
+                <ul class="list-disc pl-5 space-y-1 text-gray-700">
+                  <li>Same memory address is maintained</li>
+                  <li>Function reference stays consistent</li>
+                  <li>Child components don't see unnecessary prop changes</li>
+                  <li>Prevents wasted re-renders</li>
+                </ul>
+                <div
+                  class="mt-4 bg-gray-800 text-green-400 p-3 rounded-lg overflow-x-auto text-sm"
+                >
+                  <pre><code>function Parent() {
+  const handleClick = useCallback(() => { ... }, []);
+  return &lt;Child onClick={handleClick} />;
+}</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 bg-blue-50 p-4 rounded-lg border border-blue-200">
+            <h3 class="text-lg font-medium text-blue-700 mb-2">Key Insight:</h3>
+            <p class="text-gray-700">
+              React components compare props using
+              <span class="font-mono">Object.is</span> comparison (similar to
+              <span class="font-mono">===</span>). Even if two functions do
+              exactly the same thing, they're considered different if they have
+              different references.
+            </p>
+          </div>
+        </section>
+      </section>
+
+      <!-- Footer -->
+      <footer
+        class="text-center text-gray-500 mt-8 pt-4 border-t border-gray-200"
+      >
+        <p>React useCallback Hook Guide</p>
+        <p class="text-sm mt-1">
+          Memoize your functions to optimize performance
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>

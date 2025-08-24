@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>React useEffect Notes</title>
+    <style>
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: #333;
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: #f9f9f9;
+      }
+
+      h1 {
+        color: #61dafb;
+        text-align: center;
+        border-bottom: 2px solid #61dafb;
+        padding-bottom: 10px;
+      }
+
+      h2 {
+        color: #282c34;
+        margin-top: 30px;
+        border-left: 4px solid #61dafb;
+        padding-left: 10px;
+      }
+
+      .definition {
+        background-color: #e6f7ff;
+        padding: 15px;
+        border-radius: 5px;
+        margin: 20px 0;
+      }
+
+      .syntax {
+        background-color: #282c34;
+        color: #fb09ae;
+        padding: 15px;
+        border-radius: 5px;
+        font-family: 'Courier New', Courier, monospace;
+        overflow-x: auto;
+      }
+
+      .parameters,
+      .working,
+      .summary {
+        background-color: white;
+        padding: 15px;
+        border-radius: 5px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        margin: 20px 0;
+      }
+
+      .example {
+        background-color: #f5f5f5;
+        border-left: 4px solid #61dafb;
+        padding: 15px;
+        margin: 20px 0;
+        overflow-x: auto;
+      }
+
+      .bad-example {
+        background-color: #fff0f0;
+        border-left: 4px solid #ff6b6b;
+        padding: 15px;
+        margin: 20px 0;
+        overflow-x: auto;
+      }
+
+      ul {
+        padding-left: 20px;
+      }
+
+      li {
+        margin-bottom: 8px;
+      }
+
+      code {
+        background-color: #f0f0f0;
+        padding: 2px 4px;
+        border-radius: 3px;
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 0.9em;
+      }
+
+      .emoji {
+        font-size: 1.2em;
+        margin-right: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>React useEffect Hook</h1>
+
+    <div class="definition">
+      <h2><span class="emoji">🔍</span> What is useEffect?</h2>
+      <p>
+        useEffect is a React Hook that allows you to perform side effects in
+        function components. Side effects can include operations like data
+        fetching, subscriptions, or manually changing the DOM. It serves the
+        same purpose as the lifecycle methods componentDidMount,
+        componentDidUpdate, and componentWillUnmount in class components, but
+        unified into a single API.
+      </p>
+    </div>
+
+    <div class="syntax">
+      <h2><span class="emoji">✅</span> Syntax</h2>
+      <pre><code>useEffect(() => {
+  // Side-effect logic (executes after render)
+  return () => {
+    // Cleanup logic (executes before unmounting or before re-running the effect)
+  };
+}, [dependencies]);</code></pre>
+    </div>
+
+    <div class="parameters">
+      <h2><span class="emoji">📦</span> Parameters</h2>
+      <ul>
+        <li>
+          <strong>First argument:</strong> A function containing the side-effect
+          logic.
+        </li>
+        <li>
+          <strong>Return inside this function:</strong> An optional cleanup
+          function that runs before the component unmounts or before re-running
+          the effect.
+        </li>
+        <li>
+          <strong>Second argument:</strong> An optional array of dependencies
+          that determines when the effect should re-run.
+        </li>
+      </ul>
+    </div>
+
+    <div class="working">
+      <h2><span class="emoji">🧠</span> How useEffect Works Under the Hood</h2>
+      <p>React treats useEffect as follows:</p>
+      <ul>
+        <li>
+          <strong>No dependency array provided:</strong> The effect runs after
+          every render.
+        </li>
+        <li>
+          <strong>Empty dependency array []:</strong> The effect runs once after
+          the initial render (equivalent to componentDidMount).
+        </li>
+        <li>
+          <strong>Specific dependencies [dep1, dep2]:</strong> The effect runs
+          after the initial render and whenever any of the specified
+          dependencies change.
+        </li>
+      </ul>
+      <p>
+        The cleanup function, if provided, runs before the component unmounts or
+        before re-running the effect, allowing for cleanup operations like
+        cancelling subscriptions or timers.
+      </p>
+    </div>
+
+    <div class="example">
+      <h2><span class="emoji">🚀</span> Example: Fetching Data with Cleanup</h2>
+      <pre><code>import React, { useEffect, useState } from "react";
+
+function UserList() {
+  const [users, setUsers] = useState([]);
+
+  useEffect(() => {
+    console.log("Component mounted");
+    
+    // Fetch data
+    fetch("https://jsonplaceholder.typicode.com/users")
+      .then(res => res.json())
+      .then(data => setUsers(data));
+    
+    // Cleanup function
+    return () => {
+      console.log("Cleanup: Component will unmount or effect will re-run");
+    };
+  }, []); // Empty dependency array ensures this runs only once after initial render
+
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;User List&lt;/h2&gt;
+      &lt;ul&gt;
+        {users.map(user => (
+          &lt;li key={user.id}&gt;{user.name}&lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+      <p>In this example:</p>
+      <ol>
+        <li>
+          <strong>Component mounts:</strong> The useEffect hook runs once due to
+          the empty dependency array.
+        </li>
+        <li>
+          <strong>Data fetching:</strong> It fetches user data from an API and
+          updates the state with setUsers.
+        </li>
+        <li>
+          <strong>Re-render:</strong> React re-renders the component to display
+          the fetched data.
+        </li>
+        <li>
+          <strong>Cleanup:</strong> When the component unmounts, the cleanup
+          function executes.
+        </li>
+      </ol>
+    </div>
+
+    <div class="bad-example">
+      <h2>
+        <span class="emoji">🧨</span> What Happens if You Fetch Outside
+        useEffect
+      </h2>
+      <pre><code>function Users() {
+  const [users, setUsers] = useState([]);
+
+  // ❌ BAD: fetch directly in component body
+  fetch("https://jsonplaceholder.typicode.com/users")
+    .then(res => res.json())
+    .then(data => setUsers(data));
+
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Users&lt;/h1&gt;
+      {users.map(user => &lt;p key={user.id}&gt;{user.name}&lt;/p&gt;)}
+    &lt;/div&gt;
+  );
+}</code></pre>
+      <p><strong>❌ Problems:</strong></p>
+      <ol>
+        <li>
+          <strong>Infinite loop:</strong> setUsers(data) triggers a re-render →
+          function re-runs → fetch() runs again → re-render again...
+          <strong>💥 Boom! Infinite loop!</strong>
+        </li>
+        <li>
+          <strong>Performance issue:</strong> Fetch is executed on every render,
+          which is very bad for performance and can flood your API server.
+        </li>
+        <li>
+          <strong>Side-effect inside render:</strong> React expects component
+          render functions to be pure — no side effects (like network calls).
+          Fetching directly violates that rule.
+        </li>
+      </ol>
+    </div>
+
+    <div class="working">
+      <h2>
+        <span class="emoji">🧪</span> Why Use useEffect for Data Fetching?
+      </h2>
+      <p>
+        Fetching data directly inside the component body can lead to unintended
+        behaviors:
+      </p>
+      <ul>
+        <li>
+          <strong>Infinite loops:</strong> Updating state directly in the
+          component body causes re-renders, which can trigger the fetch again,
+          leading to an infinite loop.
+        </li>
+        <li>
+          <strong>Performance issues:</strong> Fetching data on every render is
+          inefficient and can overload the server.
+        </li>
+        <li>
+          <strong>Side-effects during render:</strong> React expects renders to
+          be pure; side-effects should be managed separately.
+        </li>
+      </ul>
+      <p>
+        By using useEffect, you ensure that data fetching occurs after the
+        render phase and only when specified dependencies change, leading to
+        predictable and efficient behavior.
+      </p>
+    </div>
+
+    <div class="working">
+      <h2><span class="emoji">⚙️</span> Internal Working of useEffect</h2>
+      <ul>
+        <li>
+          After rendering, React schedules the useEffect callback to run after
+          the browser has painted.
+        </li>
+        <li>
+          Before executing a new effect, React performs cleanup by running the
+          cleanup function from the previous effect (if provided).
+        </li>
+        <li>
+          This mechanism helps prevent memory leaks and ensures that
+          side-effects are managed correctly.
+        </li>
+      </ul>
+    </div>
+
+    <div class="summary">
+      <h2><span class="emoji">📌</span> Summary</h2>
+      <ul>
+        <li>useEffect is not persistent—it re-runs based on dependencies.</li>
+        <li>
+          React remembers dependency values and runs cleanup before the next
+          run.
+        </li>
+        <li>
+          This makes useEffect reactive, safe, and predictable during
+          re-renders.
+        </li>
+      </ul>
+      <p><strong>Key variations:</strong></p>
+      <ul>
+        <li><code>useEffect()</code>: Runs after every render.</li>
+        <li>
+          <code>useEffect(fn, [])</code>: Runs only after the initial render.
+        </li>
+        <li>
+          <code>useEffect(fn, [dep1, dep2])</code>: Runs after the initial
+          render and when any specified dependency changes.
+        </li>
+      </ul>
+      <p>
+        <strong>Cleanup function:</strong> Runs before the component unmounts or
+        before re-running the effect.
+      </p>
+    </div>
+  </body>
+</html>

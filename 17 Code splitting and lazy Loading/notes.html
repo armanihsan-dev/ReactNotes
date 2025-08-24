@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code Splitting and Lazy Loading</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 font-sans p-6">
+
+  <div class="max-w-3xl mx-auto bg-white shadow-md rounded-lg p-6">
+    <h1 class="text-3xl font-bold text-center text-blue-600 mb-5">Code Splitting and Lazy Loading</h1>
+
+    <!-- Code Splitting & Lazy Loading -->
+    <section class="mb-8">
+      <h2 class="text-xl font-semibold text-blue-500 mb-3">Code Splitting</h2>
+      <p class="mb-4">Code splitting helps reduce the initial load by splitting the code into smaller bundles, only loading the required ones.</p>
+
+      <h2 class="text-xl font-semibold text-blue-500 mb-3">Lazy Loading</h2>
+      <p class="mb-4">Lazy loading allows components or resources to be loaded only when they are needed, improving performance.</p>
+
+      <h2 class="text-xl font-semibold text-blue-500 mb-3">Syntax for Lazy Loading</h2>
+      <pre class="bg-gray-200 p-4 rounded-md mb-4">
+        <code>
+import React, { Suspense } from 'react';
+
+const MyComponent = React.lazy(() => import('./MyComponent'));
+
+function App() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <MyComponent />
+    </Suspense>
+  );
+}
+        </code>
+      </pre>
+
+      <h2 class="text-xl font-semibold text-blue-500 mb-3">Code Splitting in React</h2>
+      <p class="mb-4">Use dynamic imports with React.lazy to split your app into separate bundles that are only loaded when required.</p>
+
+      <h2 class="text-xl font-semibold text-blue-500 mb-3">Suspense for Lazy Loading</h2>
+      <p class="mb-4">`Suspense` is used to handle the loading state of a lazy-loaded component.</p>
+      <pre class="bg-gray-200 p-4 rounded-md mb-4">
+        <code>
+import React, { Suspense } from 'react';
+
+const About = React.lazy(() => import('./About'));
+
+function App() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <About />
+    </Suspense>
+  );
+}
+        </code>
+      </pre>
+    </section>
+
+    <!-- Summary of Key Points -->
+    <section>
+      <h2 class="text-xl font-semibold text-blue-500 mb-3">Key Points</h2>
+      <ul class="list-disc pl-5 text-lg">
+        <li>Code Splitting reduces the initial loading time by breaking the code into smaller chunks.</li>
+        <li>Lazy Loading only loads components when they are needed (e.g., when they are about to be displayed).</li>
+        <li>Suspense displays a fallback UI (like a loading spinner) while the lazy-loaded component is being fetched.</li>
+      </ul>
+    </section>
+  </div>
+
+</body>
+</html>

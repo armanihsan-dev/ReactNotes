@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Understanding Props in React</title>
+    <style>
+      body {
+        font-family: 'Arial', sans-serif;
+        background-color: #1a1a1a;
+        color: #fff;
+        margin: 0;
+        padding: 20px;
+        line-height: 1.6;
+      }
+
+      h1 {
+        font-size: 3rem;
+        text-align: center;
+        color: #ff4757;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      }
+
+      h2 {
+        font-size: 2rem;
+        color: #ffa502;
+        border-bottom: 2px solid #ffa502;
+        padding-bottom: 5px;
+        margin-top: 30px;
+      }
+
+      h3 {
+        font-size: 1.5rem;
+        color: #2ed573;
+      }
+
+      p {
+        font-size: 1.1rem;
+        color: #dfe4ea;
+      }
+
+      code {
+        background-color: #2f3542;
+        color: #ff7f50;
+        padding: 3px 6px;
+        border-radius: 4px;
+        font-family: 'Courier New', monospace;
+      }
+
+      pre {
+        background-color: #2f3542;
+        padding: 15px;
+        border-radius: 8px;
+        overflow-x: auto;
+        margin: 20px 0;
+      }
+
+      pre code {
+        color: #ff7f50;
+        font-size: 1rem;
+      }
+
+      .note {
+        background-color: #2f3542;
+        border-left: 5px solid #ff4757;
+        padding: 15px;
+        margin: 20px 0;
+        font-style: italic;
+        color: #dfe4ea;
+      }
+
+      .example {
+        background-color: #2f3542;
+        border: 2px solid #ffa502;
+        padding: 15px;
+        margin: 20px 0;
+        border-radius: 8px;
+      }
+
+      .example h3 {
+        color: #ffa502;
+      }
+
+      .summary {
+        background-color: #2f3542;
+        border: 2px solid #2ed573;
+        padding: 15px;
+        margin: 20px 0;
+        border-radius: 8px;
+      }
+
+      .summary h2 {
+        color: #2ed573;
+      }
+
+      .summary ul {
+        list-style-type: square;
+        padding-left: 20px;
+      }
+
+      .summary li {
+        margin: 10px 0;
+      }
+
+      .aggressive {
+        font-weight: bold;
+        color: #ff4757;
+        text-transform: uppercase;
+      }
+
+      .aggressive-bg {
+        background-color: #ff4757;
+        color: #1a1a1a;
+        padding: 5px 10px;
+        border-radius: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Understanding Props in React</h1>
+
+    <div class="note">
+      <p>
+        <span class="aggressive">Props</span> (short for "properties") are the
+        mechanism by which data is passed from a parent component to a child
+        component in React. They enable dynamic and reusable components by
+        allowing them to receive external inputs.
+      </p>
+    </div>
+
+    <h2>1. What Are Props in React?</h2>
+    <p>
+      <span class="aggressive">Props</span> are read-only attributes used to
+      pass data between React components. They help in making components
+      reusable by allowing dynamic content.
+    </p>
+    <ul>
+      <li>
+        <strong>Definition:</strong> Props are objects that contain information
+        sent from a parent component to a child component.
+      </li>
+      <li>They enable data flow between components in React.</li>
+      <li>
+        Props are immutable, meaning their values cannot be modified inside the
+        child component.
+      </li>
+    </ul>
+
+    <h2>2. Syntax of Props in Functional Components</h2>
+    <p>
+      Props are passed as attributes in JSX and accessed using function
+      parameters.
+    </p>
+    <div class="example">
+      <h3>Basic Example</h3>
+      <pre><code>
+import React from "react";
+
+const Greeting = (props) => {
+  return &lt;h1&gt;Hello, {props.name}!&lt;/h1&gt;;
+};
+
+export default Greeting;
+    </code></pre>
+      <p>
+        Here, <code>props.name</code> dynamically inserts the value passed from
+        the parent.
+      </p>
+    </div>
+
+    <h2>3. Passing Props to a Functional Component</h2>
+    <p>
+      Props are passed as attributes when the component is used inside another
+      component.
+    </p>
+    <div class="example">
+      <h3>Example: Passing Props from Parent to Child</h3>
+      <pre><code>
+import React from "react";
+import Greeting from "./Greeting";
+
+const App = () => {
+  return &lt;Greeting name="Arman" /&gt;;
+};
+
+export default App;
+    </code></pre>
+      <p><strong>Explanation:</strong></p>
+      <ul>
+        <li>
+          <code>App</code> component is passing <code>name="Arman"</code> as a
+          prop to <code>Greeting</code>.
+        </li>
+        <li>
+          The <code>Greeting</code> component receives it as
+          <code>props.name</code> and renders "Hello, Arman!".
+        </li>
+      </ul>
+    </div>
+
+    <h2>4. Using Props with Object Destructuring</h2>
+    <p>
+      Instead of using <code>props.name</code>, we can destructure props inside
+      the function parameter.
+    </p>
+    <div class="example">
+      <h3>Example: Destructuring Props</h3>
+      <pre><code>
+const Greeting = ({ name }) => {
+  return &lt;h1&gt;Hello, {name}!&lt;/h1&gt;;
+};
+    </code></pre>
+      <p>This makes the code cleaner and easier to read.</p>
+    </div>
+
+    <h2>5. Multiple Props</h2>
+    <p>You can pass multiple props to a component.</p>
+    <div class="example">
+      <h3>Example: Passing Multiple Props</h3>
+      <pre><code>
+const UserInfo = ({ name, age }) => {
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;Name: {name}&lt;/h2&gt;
+      &lt;h3&gt;Age: {age}&lt;/h3&gt;
+    &lt;/div&gt;
+  );
+};
+
+export default UserInfo;
+    </code></pre>
+      <p><strong>Parent Component:</strong></p>
+      <pre><code>
+import React from "react";
+import UserInfo from "./UserInfo";
+
+const App = () => {
+  return &lt;UserInfo name="Arman" age={12} /&gt;;
+};
+
+export default App;
+    </code></pre>
+    </div>
+
+    <h2>6. Default Props</h2>
+    <p>Default props provide default values if no props are passed.</p>
+    <div class="example">
+      <h3>Example: Setting Default Props</h3>
+      <pre><code>
+const Greeting = ({ name = "Guest" }) => {
+  return &lt;h1&gt;Hello, {name}!&lt;/h1&gt;;
+};
+    </code></pre>
+      <p>If no <code>name</code> prop is provided, it defaults to "Guest".</p>
+    </div>
+
+    <h2>7. Props with Arrays and Objects</h2>
+    <p>Props can also be arrays or objects.</p>
+    <div class="example">
+      <h3>Example: Passing an Array as a Prop</h3>
+      <pre><code>
+const List = ({ items }) => {
+  return (
+    &lt;ul&gt;
+      {items.map((item, index) => (
+        &lt;li key={index}&gt;{item}&lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+  );
+};
+
+export default List;
+    </code></pre>
+      <p><strong>Parent Component:</strong></p>
+      <pre><code>
+const App = () => {
+  return &lt;List items={["Apple", "Banana", "Orange"]} /&gt;;
+};
+    </code></pre>
+    </div>
+
+    <h2>8. Props with Functions (Callback Props)</h2>
+    <p>
+      Functions can be passed as props to handle events in the child component.
+    </p>
+    <div class="example">
+      <h3>Example: Passing a Function as a Prop</h3>
+      <pre><code>
+const Button = ({ handleClick }) => {
+  return &lt;button onClick={handleClick}&gt;Click Me&lt;/button&gt;;
+};
+
+export default Button;
+    </code></pre>
+      <p><strong>Parent Component:</strong></p>
+      <pre><code>
+const App = () => {
+  const showMessage = () => {
+    alert("Button Clicked!");
+  };
+
+  return &lt;Button handleClick={showMessage} /&gt;;
+};
+
+export default App;
+    </code></pre>
+    </div>
+
+    <h2>9. Props with Conditional Rendering</h2>
+    <p>Props can be used to control component behavior dynamically.</p>
+    <div class="example">
+      <h3>Example: Conditional Rendering Using Props</h3>
+      <pre><code>
+const StatusMessage = ({ isLoggedIn }) => {
+  return isLoggedIn ? &lt;h2&gt;Welcome Back!&lt;/h2&gt; : &lt;h2&gt;Please Log In&lt;/h2&gt;;
+};
+
+export default StatusMessage;
+    </code></pre>
+      <p><strong>Parent Component:</strong></p>
+      <pre><code>
+const App = () => {
+  return &lt;StatusMessage isLoggedIn={true} /&gt;;
+};
+    </code></pre>
+    </div>
+
+    <h2>10. Using Props in Styling</h2>
+    <p>Props can be used to dynamically style components.</p>
+    <div class="example">
+      <h3>Example: Styling Components Based on Props</h3>
+      <pre><code>
+const Box = ({ color }) => {
+  return &lt;div style={{ backgroundColor: color, width: 100, height: 100 }}&gt;&lt;/div&gt;;
+};
+
+export default Box;
+    </code></pre>
+      <p><strong>Parent Component:</strong></p>
+      <pre><code>
+const App = () => {
+  return &lt;Box color="blue" /&gt;;
+};
+    </code></pre>
+    </div>
+
+    <h2>11. Props vs. State</h2>
+    <table>
+      <tr>
+        <th>Feature</th>
+        <th>Props</th>
+        <th>State</th>
+      </tr>
+      <tr>
+        <td>Definition</td>
+        <td>Passed from parent to child</td>
+        <td>Internal component data</td>
+      </tr>
+      <tr>
+        <td>Mutability</td>
+        <td>Immutable (cannot be changed)</td>
+        <td>Mutable (can be changed with setState)</td>
+      </tr>
+      <tr>
+        <td>Where Used?</td>
+        <td>Passed between components</td>
+        <td>Used inside a component</td>
+      </tr>
+      <tr>
+        <td>Responsibility</td>
+        <td>Controlled by parent component</td>
+        <td>Managed within the component</td>
+      </tr>
+    </table>
+
+    <div class="summary">
+      <h2>12. Summary</h2>
+      <ul>
+        <li>✅ Props allow passing data from a parent to a child.</li>
+        <li>✅ Props are immutable and read-only.</li>
+        <li>✅ Use destructuring for cleaner code.</li>
+        <li>✅ You can pass functions, objects, and arrays as props.</li>
+        <li>✅ Props can control conditional rendering and styles.</li>
+        <li>✅ Use default props to prevent undefined values.</li>
+      </ul>
+      <p class="aggressive-bg">
+        Would you like a practical project to apply what you've learned? 🚀
+      </p>
+      <a
+        href="https://www.geeksforgeeks.org/reactjs-props-complete-reference/?ref=shm"
+        >Learn More</a
+      >
+    </div>
+  </body>
+</html>

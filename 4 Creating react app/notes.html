@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Setup React App with Vite</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-900 text-white p-8">
+    <div class="max-w-3xl mx-auto">
+      <h1 class="text-3xl font-bold mb-6 text-center">
+        Setting Up a React App with Vite
+      </h1>
+      <div class="p-4 bg-gray-800 rounded-lg">
+        <h1>What is a Bundler (e.g., Vite)?</h1>
+        <p>
+          A bundler is a tool that processes and optimizes your code by
+          transforming, bundling, and serving files efficiently for development
+          and production. It helps manage dependencies, modules, assets, and
+          improves performance.
+        </p>
+      </div>
+      <div class="space-y-6 mt-5">
+        <div class="p-4 bg-gray-800 rounded-lg">
+          <h2 class="text-xl font-semibold">1. Install Node.js</h2>
+          <p class="text-gray-300">
+            Download and install
+            <a href="https://nodejs.org/" class="text-blue-400">Node.js</a>.
+            Verify installation:
+          </p>
+          <pre class="bg-gray-700 p-2 rounded">node -v</pre>
+          <p class="text-gray-300">Ensure npm is installed:</p>
+          <pre class="bg-gray-700 p-2 rounded">npm -v</pre>
+        </div>
+
+        <div class="p-4 bg-gray-800 rounded-lg">
+          <h2 class="text-xl font-semibold">2. Create React App with Vite</h2>
+          <p class="text-gray-300">
+            Run the following command to create a new React project:
+          </p>
+          <pre class="bg-gray-700 p-2 rounded">npm create vite@latest </pre>
+          <ul>
+            <li>
+              Enter project name e.g :
+              <strong class="text-pink-400">my-react-app</strong>
+            </li>
+            <li>
+              Select framework : <strong class="text-pink-400">react</strong>
+            </li>
+            <li>
+              Select variant : <strong class="text-pink-400">javaScript</strong>
+            </li>
+          </ul>
+          <p class="text-gray-300">Navigate to the project folder:</p>
+          <pre class="bg-gray-700 p-2 rounded">cd my-react-app</pre>
+          <p class="text-gray-300">Install dependencies:</p>
+          <pre class="bg-gray-700 p-2 rounded">npm install</pre>
+        </div>
+
+        <div class="p-4 bg-gray-800 rounded-lg">
+          <h2 class="text-xl font-semibold">3. Start the Development Server</h2>
+          <p class="text-gray-300">
+            Run the following command to start the development server:
+          </p>
+          <pre class="bg-gray-700 p-2 rounded">npm run dev</pre>
+          <p class="text-gray-300">
+            Your application will be available at
+            <code>http://localhost:5173/</code>.
+          </p>
+        </div>
+
+        <div class="p-4 bg-gray-800 rounded-lg">
+          <h2 class="text-xl font-semibold">4. Project Structure</h2>
+          <p class="text-gray-300">Key files and directories:</p>
+          <ul class="list-disc list-inside text-gray-300">
+            <li><code>index.html</code> - Entry point of the app</li>
+            <li><code>src/main.jsx</code> - Renders the React app</li>
+            <li><code>src/App.jsx</code> - Main component</li>
+            <li><code>package.json</code> - Dependencies and scripts</li>
+            <li><code>vite.config.js</code> - Vite configuration</li>
+          </ul>
+        </div>
+
+        <div class="p-4 bg-gray-800 rounded-lg">
+          <h2 class="text-xl font-semibold">5. Building for Production</h2>
+          <p class="text-gray-300">To create a production build, run:</p>
+          <pre class="bg-gray-700 p-2 rounded">npm run build</pre>
+          <p class="text-gray-300">
+            The build output will be in the <code>dist</code> folder.
+          </p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

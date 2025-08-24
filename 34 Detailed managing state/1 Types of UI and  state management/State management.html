@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>React State Management Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      .gradient-bg {
+        background: linear-gradient(135deg, #6b73ff 0%, #000dff 100%);
+      }
+      .code-block {
+        font-family: 'Courier New', monospace;
+        background-color: #2d3748;
+      }
+      .state-card {
+        transition: all 0.3s ease;
+      }
+      .state-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100 font-sans">
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+      <!-- Header -->
+      <header class="gradient-bg text-white rounded-xl p-6 mb-8 shadow-lg">
+        <h1 class="text-3xl font-bold">State Management in React</h1>
+        <p class="mt-2 opacity-90">
+          Efficiently handling and managing application state
+        </p>
+      </header>
+
+      <!-- Main Content -->
+      <div class="space-y-8">
+        <!-- Introduction -->
+        <section class="bg-white rounded-xl p-6 shadow-md">
+          <h2 class="text-2xl font-semibold text-blue-800 border-b pb-2 mb-4">
+            📌 Introduction
+          </h2>
+          <p class="text-gray-700 mb-4">
+            State management in React refers to handling and managing the state
+            (data) of a React application efficiently. Since React follows a
+            unidirectional data flow, managing state becomes crucial for keeping
+            the UI in sync with data changes.
+          </p>
+        </section>
+
+        <!-- Types of State -->
+        <section class="bg-white rounded-xl p-6 shadow-md">
+          <h2 class="text-2xl font-semibold text-blue-800 border-b pb-2 mb-4">
+            🗂️ Types of State in React
+          </h2>
+          <div class="grid md:grid-cols-2 gap-4">
+            <!-- Local State Card -->
+            <div class="state-card bg-blue-50 p-4 rounded-lg">
+              <h3 class="font-bold text-blue-700 mb-2">Local State</h3>
+              <p class="text-gray-700 mb-2">
+                Managed within a single component.
+              </p>
+              <div class="text-sm text-gray-600">
+                <span class="font-semibold">Example:</span> useState in
+                functional components
+              </div>
+              <div class="text-sm text-gray-600">
+                <span class="font-semibold">Use case:</span> Form inputs,
+                toggles, modals
+              </div>
+            </div>
+
+            <!-- Global State Card -->
+            <div class="state-card bg-green-50 p-4 rounded-lg">
+              <h3 class="font-bold text-green-700 mb-2">Global State</h3>
+              <p class="text-gray-700 mb-2">
+                Shared across multiple components.
+              </p>
+              <div class="text-sm text-gray-600">
+                <span class="font-semibold">Example:</span> Context API, Redux
+              </div>
+              <div class="text-sm text-gray-600">
+                <span class="font-semibold">Use case:</span> Authentication,
+                themes
+              </div>
+            </div>
+
+            <!-- Server State Card -->
+            <div class="state-card bg-purple-50 p-4 rounded-lg">
+              <h3 class="font-bold text-purple-700 mb-2">Server State</h3>
+              <p class="text-gray-700 mb-2">
+                Data fetched from APIs or backend.
+              </p>
+              <div class="text-sm text-gray-600">
+                <span class="font-semibold">Example:</span> React Query, SWR
+              </div>
+              <div class="text-sm text-gray-600">
+                <span class="font-semibold">Use case:</span> API data with
+                caching
+              </div>
+            </div>
+
+            <!-- URL State Card -->
+            <div class="state-card bg-yellow-50 p-4 rounded-lg">
+              <h3 class="font-bold text-yellow-700 mb-2">URL State</h3>
+              <p class="text-gray-700 mb-2">Managed via browser URL.</p>
+              <div class="text-sm text-gray-600">
+                <span class="font-semibold">Example:</span> React Router
+              </div>
+              <div class="text-sm text-gray-600">
+                <span class="font-semibold">Use case:</span> Search filters,
+                pagination
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- State Management Methods -->
+        <section class="bg-white rounded-xl p-6 shadow-md">
+          <h2 class="text-2xl font-semibold text-blue-800 border-b pb-2 mb-4">
+            🛠️ Managing State in React
+          </h2>
+
+          <!-- useState -->
+          <div class="mb-8">
+            <h3 class="text-xl font-semibold text-purple-700 mb-3">
+              1️⃣ Using useState (Local State)
+            </h3>
+            <p class="text-gray-700 mb-3">
+              The simplest way to manage state inside a component.
+            </p>
+            <div
+              class="code-block rounded-lg p-4 text-green-300 overflow-x-auto"
+            >
+              <pre>
+import { useState } from "react";
+
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    &lt;div&gt;
+      &lt;p&gt;Count: {count}&lt;/p&gt;
+      &lt;button onClick={() => setCount(count + 1)}&gt;Increment&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</pre
+              >
+            </div>
+          </div>
+
+          <!-- useReducer -->
+          <div class="mb-8">
+            <h3 class="text-xl font-semibold text-purple-700 mb-3">
+              2️⃣ Using useReducer (For Complex State Logic)
+            </h3>
+            <p class="text-gray-700 mb-3">
+              Used when state logic is complex or involves multiple sub-values.
+            </p>
+            <div
+              class="code-block rounded-lg p-4 text-green-300 overflow-x-auto"
+            >
+              <pre>
+import { useReducer } from "react";
+
+const initialState = { count: 0 };
+
+function reducer(state, action) {
+  switch (action.type) {
+    case "increment":
+      return { count: state.count + 1 };
+    case "decrement":
+      return { count: state.count - 1 };
+    default:
+      return state;
+  }
+}
+
+function Counter() {
+  const [state, dispatch] = useReducer(reducer, initialState);
+
+  return (
+    &lt;div&gt;
+      &lt;p&gt;Count: {state.count}&lt;/p&gt;
+      &lt;button onClick={() => dispatch({ type: "increment" })}&gt;+&lt;/button&gt;
+      &lt;button onClick={() => dispatch({ type: "decrement" })}&gt;-&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</pre
+              >
+            </div>
+          </div>
+
+          <!-- Context API -->
+          <div class="mb-8">
+            <h3 class="text-xl font-semibold text-purple-700 mb-3">
+              3️⃣ Using Context API (Global State)
+            </h3>
+            <p class="text-gray-700 mb-3">
+              Best for managing state across multiple components without prop
+              drilling.
+            </p>
+            <div
+              class="code-block rounded-lg p-4 text-green-300 overflow-x-auto"
+            >
+              <pre>
+import { createContext, useContext, useState } from "react";
+
+// Create context
+const ThemeContext = createContext();
+
+function ThemeProvider({ children }) {
+  const [theme, setTheme] = useState("light");
+
+  return (
+    &lt;ThemeContext.Provider value={{ theme, setTheme }}&gt;
+      {children}
+    &lt;/ThemeContext.Provider&gt;
+  );
+}
+
+function ThemeToggle() {
+  const { theme, setTheme } = useContext(ThemeContext);
+
+  return (
+    &lt;button onClick={() => setTheme(theme === "light" ? "dark" : "light")}&gt;
+      Toggle Theme
+    &lt;/button&gt;
+  );
+}
+
+function App() {
+  return (
+    &lt;ThemeProvider&gt;
+      &lt;ThemeToggle /&gt;
+    &lt;/ThemeProvider&gt;
+  );
+}</pre
+              >
+            </div>
+          </div>
+
+          <!-- Redux -->
+          <div class="mb-8">
+            <h3 class="text-xl font-semibold text-purple-700 mb-3">
+              4️⃣ Using Redux (Advanced State Management)
+            </h3>
+            <p class="text-gray-700 mb-3">
+              Redux is used for managing large-scale global state in complex
+              applications.
+            </p>
+            <div
+              class="code-block rounded-lg p-4 text-green-300 overflow-x-auto"
+            >
+              <pre>
+import { createStore } from "redux";
+import { Provider, useSelector, useDispatch } from "react-redux";
+
+// Reducer function
+const reducer = (state = { count: 0 }, action) => {
+  switch (action.type) {
+    case "increment":
+      return { count: state.count + 1 };
+    default:
+      return state;
+  }
+};
+
+// Store
+const store = createStore(reducer);
+
+function Counter() {
+  const count = useSelector((state) => state.count);
+  const dispatch = useDispatch();
+
+  return (
+    &lt;div&gt;
+      &lt;p&gt;Count: {count}&lt;/p&gt;
+      &lt;button onClick={() => dispatch({ type: "increment" })}&gt;+&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+function App() {
+  return (
+    &lt;Provider store={store}&gt;
+      &lt;Counter /&gt;
+    &lt;/Provider&gt;
+  );
+}</pre
+              >
+            </div>
+          </div>
+        </section>
+
+        <!-- Choosing the Right State Management -->
+        <section class="bg-white rounded-xl p-6 shadow-md">
+          <h2 class="text-2xl font-semibold text-blue-800 border-b pb-2 mb-4">
+            🔍 Choosing the Right State Management
+          </h2>
+          <div class="overflow-x-auto">
+            <table class="min-w-full bg-white">
+              <thead>
+                <tr class="bg-gray-100">
+                  <th class="py-2 px-4 border">Use Case</th>
+                  <th class="py-2 px-4 border">Best Solution</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="py-2 px-4 border">
+                    Simple UI state (modals, forms)
+                  </td>
+                  <td class="py-2 px-4 border">useState</td>
+                </tr>
+                <tr class="bg-gray-50">
+                  <td class="py-2 px-4 border">Complex state logic</td>
+                  <td class="py-2 px-4 border">useReducer</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-4 border">
+                    Sharing state between multiple components
+                  </td>
+                  <td class="py-2 px-4 border">Context API</td>
+                </tr>
+                <tr class="bg-gray-50">
+                  <td class="py-2 px-4 border">Large-scale state management</td>
+                  <td class="py-2 px-4 border">Redux or Zustand</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-4 border">
+                    Fetching and caching API data
+                  </td>
+                  <td class="py-2 px-4 border">React Query</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Conclusion -->
+        <section class="gradient-bg text-white rounded-xl p-6 shadow-lg">
+          <h2 class="text-2xl font-semibold border-b pb-2 mb-4">
+            🎯 Conclusion
+          </h2>
+          <p class="mb-4">
+            State management is a crucial part of React development. You can
+            start with useState and useContext, then move to more advanced
+            solutions like Redux, Zustand, or React Query when needed.
+          </p>
+          <div class="bg-blue-900 bg-opacity-50 p-4 rounded-lg">
+            <p class="font-semibold">Key Takeaways:</p>
+            <ul class="list-disc pl-5 mt-2 space-y-1">
+              <li>
+                Choose state management based on your application's complexity
+              </li>
+              <li>Start simple and only add complexity when necessary</li>
+              <li>
+                Consider performance implications of your state management
+                choices
+              </li>
+              <li>
+                Modern React offers multiple solutions for different use cases
+              </li>
+            </ul>
+          </div>
+          <div class="mt-4 text-center">
+            <button
+              class="bg-white text-blue-800 font-bold py-2 px-6 rounded-lg hover:bg-blue-100 transition"
+            >
+              🚀 Implement a State Management Project
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>React PropTypes Guide</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+        margin: 20px;
+        background-color: #f9f9f9;
+        color: #333;
+      }
+      h1,
+      h2,
+      h3 {
+        color: #2c3e50;
+      }
+      code {
+        background-color: #eaeaea;
+        padding: 2px 5px;
+        border-radius: 3px;
+        color: #2c3e50;
+        font-family: 'Courier New', monospace;
+      }
+      pre {
+        background-color: #2d2d2d;
+        color: #f8f8f2;
+        padding: 15px;
+        font-weight: 600;
+        border-radius: 5px;
+        overflow-x: auto;
+      }
+      .note {
+        background-color: #fff3d4;
+        padding: 10px;
+        border-left: 4px solid #ffb74d;
+        margin: 10px 0;
+      }
+      .error {
+        color: #e74c3c;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>React PropTypes Guide</h1>
+
+    <h2>What are PropTypes?</h2>
+    <p>
+      PropTypes are a way to enforce type-checking on the props passed to React
+      components. They help ensure that the correct data types are passed,
+      making your code more robust and easier to debug.
+    </p>
+    <ul style="color: palevioletred">
+      <li>
+        Since javaScript does not have a built-in type-checking solution , many
+        developer use extentions such as <strong>TypeScript</strong> and
+        <strong>Flow</strong>
+      </li>
+      <li>
+        However, React has an internal machanism for props validation called
+        <strong>PropType</strong>
+      </li>
+    </ul>
+
+    <h2>Why Use PropTypes?</h2>
+    <ul>
+      <li>To catch bugs early by validating data types.</li>
+      <li>To document the expected types of props for a component.</li>
+      <li>To improve code readability and maintainability.</li>
+    </ul>
+
+    <h2>How to Use PropTypes</h2>
+    <p>
+      PropTypes are defined using the <code>prop-types</code> library. You need
+      to install it first:
+    </p>
+    <pre><code>npm install prop-types</code></pre>
+
+    <h3>Basic Syntax</h3>
+    <pre><code>
+import PropTypes from 'prop-types';
+
+function MyComponent(props) {
+  return &lt;div&gt;{props.message}&lt;/div&gt;;
+}
+
+MyComponent.propTypes = {
+  message: PropTypes.string
+};
+  </code></pre>
+
+    <h2>Common PropTypes</h2>
+    <p>Here are some commonly used PropTypes:</p>
+    <ul>
+      <li><code>PropTypes.string</code>: The prop should be a string.</li>
+      <li><code>PropTypes.number</code>: The prop should be a number.</li>
+      <li><code>PropTypes.bool</code>: The prop should be a boolean.</li>
+      <li><code>PropTypes.array</code>: The prop should be an array.</li>
+      <li><code>PropTypes.object</code>: The prop should be an object.</li>
+      <li><code>PropTypes.func</code>: The prop should be a function.</li>
+      <li>
+        <code>PropTypes.node</code>: The prop should be a renderable node (e.g.,
+        string, number, element).
+      </li>
+      <li>
+        <code>PropTypes.element</code>: The prop should be a React element.
+      </li>
+      <li>
+        <code>PropTypes.oneOf(['value1', 'value2'])</code>: The prop should be
+        one of the specified values.
+      </li>
+      <li>
+        <code>PropTypes.oneOfType([PropTypes.string, PropTypes.number])</code>:
+        The prop can be one of multiple types.
+      </li>
+      <li>
+        <code>PropTypes.arrayOf(PropTypes.number)</code>: The prop should be an
+        array of numbers.
+      </li>
+      <li>
+        <code>PropTypes.shape({ key: PropTypes.string })</code>: The prop should
+        be an object with a specific shape.
+      </li>
+    </ul>
+
+    <h2>Using <code>isRequired</code></h2>
+    <p>
+      The <code>isRequired</code> modifier ensures that a prop must be provided.
+      If the prop is missing, React will throw a warning.
+    </p>
+    <pre><code>
+MyComponent.propTypes = {
+  message: PropTypes.string.isRequired, // This prop is required
+  count: PropTypes.number // This prop is optional
+};
+  </code></pre>
+
+    <div class="note">
+      <p class="error">Error Example:</p>
+      <p>
+        If <code>message</code> is not provided, React will throw this warning:
+      </p>
+      <pre><code>
+Warning: Failed prop type: The prop `message` is marked as required in `MyComponent`, but its value is `undefined`.
+    </code></pre>
+    </div>
+
+    <h2>Default Props</h2>
+    <p>
+      Default props allow you to define default values for props if they are not
+      provided. This is useful to ensure your component works even if certain
+      props are missing.
+    </p>
+    <pre><code>
+MyComponent.defaultProps = {
+  message: 'Hello, World!', // Default value for `message`
+  count: 0 // Default value for `count`
+};
+  </code></pre>
+
+    <h3>Example with Default Props</h3>
+    <pre><code>
+function MyComponent({ message, count }) {
+  return (
+    &lt;div&gt;
+      &lt;p&gt;{message}&lt;/p&gt;
+      &lt;p&gt;Count: {count}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+MyComponent.propTypes = {
+  message: PropTypes.string.isRequired,
+  count: PropTypes.number
+};
+
+MyComponent.defaultProps = {
+  message: 'Hello, World!',
+  count: 0
+};
+  </code></pre>
+
+    <h2>Example with Multiple Data Types</h2>
+    <pre><code>
+import PropTypes from 'prop-types';
+
+function UserProfile({ name, age, isVerified, hobbies, address }) {
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;{name}&lt;/h2&gt;
+      &lt;p&gt;Age: {age}&lt;/p&gt;
+      &lt;p&gt;Verified: {isVerified ? 'Yes' : 'No'}&lt;/p&gt;
+      &lt;ul&gt;
+        {hobbies.map((hobby, index) => &lt;li key={index}&gt;{hobby}&lt;/li&gt;)}
+      &lt;/ul&gt;
+      &lt;p&gt;Address: {address.city}, {address.country}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+UserProfile.propTypes = {
+  name: PropTypes.string.isRequired,
+  age: PropTypes.number,
+  isVerified: PropTypes.bool,
+  hobbies: PropTypes.arrayOf(PropTypes.string),
+  address: PropTypes.shape({
+    city: PropTypes.string,
+    country: PropTypes.string
+  }).isRequired
+};
+
+UserProfile.defaultProps = {
+  age: 18,
+  isVerified: false,
+  hobbies: []
+};
+  </code></pre>
+
+    <h2>Where to Use PropTypes</h2>
+    <ul>
+      <li>In functional components (as shown above).</li>
+      <li>In class components (using <code>static propTypes</code>).</li>
+    </ul>
+
+    <h2>Common Errors</h2>
+    <div class="note">
+      <p class="error">1. Missing Required Prop</p>
+      <p>
+        If a prop is marked as <code>isRequired</code> and it's not provided,
+        React will throw a warning.
+      </p>
+      <pre><code>
+Warning: Failed prop type: The prop `name` is marked as required in `UserProfile`, but its value is `undefined`.
+    </code></pre>
+    </div>
+
+    <div class="note">
+      <p class="error">2. Incorrect Prop Type</p>
+      <p>
+        If the prop type doesn't match the expected type, React will throw a
+        warning.
+      </p>
+      <pre><code>
+Warning: Failed prop type: Invalid prop `age` of type `string` supplied to `UserProfile`, expected `number`.
+    </code></pre>
+    </div>
+
+    <h2>Conclusion</h2>
+    <p>
+      PropTypes are a powerful tool for ensuring that your React components
+      receive the correct data types. They help catch errors early and make your
+      code more maintainable. Always use PropTypes in your projects to improve
+      code quality!
+    </p>
+  </body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React Router - Passing Data Between Pages</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; }
+        code { background: #f4f4f4; padding: 2px 5px; border-radius: 4px; }
+        .section { margin-bottom: 20px; }
+        h2 { color: #333; border-bottom: 2px solid #444; padding-bottom: 5px; }
+    </style>
+</head>
+<body>
+
+    <h1>📌 Passing Data Between Pages in React Router</h1>
+
+    <div class="section">
+        <h2>1️⃣ What is React Router?</h2>
+        <p><strong>React Router</strong> is a library used to enable navigation between different pages (components) in a React application.</p>
+    </div>
+
+    <div class="section">
+        <h2>2️⃣ How to Pass Data Between Pages?</h2>
+        <p>React Router allows us to pass data from one page to another using the <code>state</code> property in the <code>&lt;Link&gt;</code> component.</p>
+    </div>
+
+    <div class="section">
+        <h2>3️⃣ Install React Router</h2>
+        <p>To use React Router, install it using:</p>
+        <pre><code>npm install react-router-dom</code></pre>
+    </div>
+
+    <div class="section">
+        <h2>4️⃣ Setup React Router in <code>App.js</code></h2>
+        <p>Create routes for navigation:</p>
+        <pre><code>
+import React from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import HomePage from "./HomePage";
+import AboutPage from "./AboutPage";
+
+const App = () => {
+  return (
+    <Router>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/about" element={<AboutPage />} />
+      </Routes>
+    </Router>
+  );
+};
+
+export default App;
+        </code></pre>
+    </div>
+
+    <div class="section">
+        <h2>5️⃣ Passing Data Using <code>&lt;Link&gt;</code></h2>
+        <p>In the first page (HomePage), we use <code>Link</code> with a <code>state</code> property:</p>
+        <pre><code>
+import React from "react";
+import { Link } from "react-router-dom";
+
+const HomePage = () => {
+  const userData = { name: "Arman", age: 12 };
+
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;Home Page&lt;/h2&gt;
+      &lt;Link to="/about" state={userData}&gt;Go to About Page&lt;/Link&gt;
+    &lt;/div&gt;
+  );
+};
+
+export default HomePage;
+        </code></pre>
+    </div>
+
+    <div class="section">
+        <h2>6️⃣ Receiving Data in the Next Page</h2>
+        <p>In <code>AboutPage.js</code>, use <code>useLocation()</code> to retrieve the data:</p>
+        <pre><code>
+import React from "react";
+import { useLocation } from "react-router-dom";
+
+const AboutPage = () => {
+  const location = useLocation();
+  const data = location.state; // Received data
+
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;About Page&lt;/h2&gt;
+      &lt;p&gt;Name: {data?.name}&lt;/p&gt;
+      &lt;p&gt;Age: {data?.age}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+};
+
+export default AboutPage;
+        </code></pre>
+    </div>
+
+    <div class="section">
+        <h2>7️⃣ Handling Direct Access (Without Data)</h2>
+        <p>If a user visits <code>/about</code> directly, <code>location.state</code> will be <code>undefined</code>. Use default values to prevent errors:</p>
+        <pre><code>
+const AboutPage = () => {
+  const location = useLocation();
+  const data = location.state || { name: "Guest", age: "Unknown" };
+
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;About Page&lt;/h2&gt;
+      &lt;p&gt;Name: {data.name}&lt;/p&gt;
+      &lt;p&gt;Age: {data.age}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+};
+        </code></pre>
+    </div>
+
+    <div class="section">
+        <h2>✅ Summary</h2>
+        <ul>
+            <li>Use <code>&lt;Link to="/page" state={data}&gt;</code> to pass data.</li>
+            <li>Retrieve the data using <code>useLocation().state</code> in the next page.</li>
+            <li>Handle cases where users directly access the page without data.</li>
+        </ul>
+    </div>
+
+</body>
+</html>

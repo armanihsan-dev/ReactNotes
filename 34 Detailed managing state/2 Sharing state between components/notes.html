@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lifting State Up in React</title>
+    <style>
+      :root {
+        --primary: #4361ee;
+        --secondary: #3f37c9;
+        --accent: #4895ef;
+        --light: #f8f9fa;
+        --dark: #212529;
+        --success: #4cc9f0;
+        --border-radius: 8px;
+        --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: var(--dark);
+        background-color: #f5f7ff;
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      h1,
+      h2,
+      h3 {
+        color: var(--secondary);
+        margin-top: 1.5em;
+      }
+
+      h1 {
+        border-bottom: 2px solid var(--accent);
+        padding-bottom: 10px;
+        font-size: 2.2rem;
+      }
+
+      .concept-card {
+        background: white;
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+        padding: 25px;
+        margin: 25px 0;
+        border-left: 5px solid var(--primary);
+      }
+
+      .code-block {
+        background: #1e1e1e;
+        color: #d4d4d4;
+        padding: 15px;
+        border-radius: var(--border-radius);
+        overflow-x: auto;
+        font-family: 'Consolas', monospace;
+        margin: 20px 0;
+        box-shadow: var(--box-shadow);
+      }
+
+      .keyword {
+        color: #569cd6;
+      }
+
+      .function {
+        color: #dcdcaa;
+      }
+
+      .prop {
+        color: #9cdcfe;
+      }
+
+      .string {
+        color: #ce9178;
+      }
+
+      .comment {
+        color: #6a9955;
+      }
+
+      .example-container {
+        display: flex;
+        gap: 30px;
+        margin: 30px 0;
+        flex-wrap: wrap;
+      }
+
+      .example-box {
+        flex: 1;
+        min-width: 300px;
+        background: white;
+        padding: 20px;
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+      }
+
+      .example-box h3 {
+        margin-top: 0;
+        color: var(--primary);
+      }
+
+      .best-use {
+        background-color: #e8f4fd;
+        padding: 15px;
+        border-radius: var(--border-radius);
+        margin: 20px 0;
+        border-left: 4px solid var(--success);
+      }
+
+      .best-use h4 {
+        margin-top: 0;
+        color: var(--success);
+      }
+
+      .visual-diagram {
+        text-align: center;
+        margin: 30px 0;
+        padding: 20px;
+        background: white;
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+      }
+
+      .visual-diagram img {
+        max-width: 100%;
+        height: auto;
+      }
+
+      .btn {
+        background-color: var(--primary);
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: var(--border-radius);
+        cursor: pointer;
+        font-size: 14px;
+        transition: background-color 0.3s;
+      }
+
+      .btn:hover {
+        background-color: var(--secondary);
+      }
+
+      @media (max-width: 768px) {
+        .example-container {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Lifting State Up in React</h1>
+
+    <div class="concept-card">
+      <h2>Using a Parent Component</h2>
+      <p>
+        When two sibling components need access to the same state, move the
+        state to their closest common ancestor (parent component). This ensures
+        one source of truth for the state.
+      </p>
+
+      <div class="visual-diagram">
+        <h3>Component Hierarchy</h3>
+        <p>Parent (holds state) → Passes down to Child A and Child B</p>
+        <!-- This would be an image in a real implementation -->
+        <div style="background: #e9ecef; padding: 20px; border-radius: 8px">
+          [Visual: Parent component with state flowing down to two child
+          components]
+        </div>
+      </div>
+    </div>
+
+    <div class="example-container">
+      <div class="example-box">
+        <h3>Basic Counter Example</h3>
+        <div class="code-block">
+          <span class="keyword">import</span> { useState }
+          <span class="keyword">from</span>
+          <span class="string">"react"</span>;<br /><br />
+          <span class="comment">// Parent Component</span><br />
+          <span class="keyword">function</span>
+          <span class="function">ParentComponent</span>() {<br />
+          &nbsp;&nbsp;<span class="keyword">const</span> [count, setCount] =
+          <span class="function">useState</span>(<span class="prop">0</span
+          >);<br /><br />
+          &nbsp;&nbsp;<span class="keyword">return</span> (<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&lt;div&gt;<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;h2&gt;Count:
+          {count}&lt;/h2&gt;<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;ChildA
+          <span class="prop">increment</span>={() =>
+          <span class="function">setCount</span>(count +
+          <span class="prop">1</span>)} /&gt;<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;ChildB
+          <span class="prop">decrement</span>={() =>
+          <span class="function">setCount</span>(count -
+          <span class="prop">1</span>)} /&gt;<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;<br />
+          &nbsp;&nbsp;);<br />
+          }<br /><br />
+          <span class="comment">// Child Component A</span><br />
+          <span class="keyword">function</span>
+          <span class="function">ChildA</span>({ increment }) {<br />
+          &nbsp;&nbsp;<span class="keyword">return</span> &lt;button
+          <span class="prop">onClick</span
+          >={increment}&gt;Increase&lt;/button&gt;;<br />
+          }<br /><br />
+          <span class="comment">// Child Component B</span><br />
+          <span class="keyword">function</span>
+          <span class="function">ChildB</span>({ decrement }) {<br />
+          &nbsp;&nbsp;<span class="keyword">return</span> &lt;button
+          <span class="prop">onClick</span
+          >={decrement}&gt;Decrease&lt;/button&gt;;<br />
+          }<br /><br />
+          <span class="keyword">export</span>
+          <span class="keyword">default</span> ParentComponent;
+        </div>
+
+        <div class="best-use">
+          <h4>🔹 How it works:</h4>
+          <ul>
+            <li>The state (count) is in ParentComponent</li>
+            <li>
+              ParentComponent passes functions (increment, decrement) as props
+              to ChildA and ChildB
+            </li>
+            <li>
+              Clicking buttons in child components updates the parent's state
+            </li>
+          </ul>
+          <p>
+            <strong>✅ Best for:</strong> Small apps where state needs to be
+            shared between a few components
+          </p>
+        </div>
+      </div>
+
+      <div class="example-box">
+        <h3>Form Input Synchronization</h3>
+        <p>
+          A parent component manages a text input, and multiple child components
+          update and display the input value.
+        </p>
+
+        <div class="code-block">
+          <span class="keyword">import</span> { useState }
+          <span class="keyword">from</span>
+          <span class="string">"react"</span>;<br /><br />
+          <span class="comment">// Parent Component</span><br />
+          <span class="keyword">function</span>
+          <span class="function">FormHandler</span>() {<br />
+          &nbsp;&nbsp;<span class="keyword">const</span> [name, setName] =
+          <span class="function">useState</span>(<span class="string">""</span
+          >);<br /><br />
+          &nbsp;&nbsp;<span class="keyword">return</span> (<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&lt;div&gt;<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;h2&gt;Enter Your
+          Name:&lt;/h2&gt;<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;NameInput
+          <span class="prop">setName</span>={setName} /&gt;<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;NameDisplay
+          <span class="prop">name</span>={name} /&gt;<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;<br />
+          &nbsp;&nbsp;);<br />
+          }<br /><br />
+          <span class="comment">// Child Component 1: Input Field</span><br />
+          <span class="keyword">function</span>
+          <span class="function">NameInput</span>({ setName }) {<br />
+          &nbsp;&nbsp;<span class="keyword">return</span> &lt;input
+          <span class="prop">type</span>=<span class="string">"text"</span>
+          <span class="prop">placeholder</span>=<span class="string"
+            >"Type your name"</span
+          >
+          <br />
+          &nbsp;&nbsp;&nbsp;&nbsp;<span class="prop">onChange</span>={(e) =>
+          <span class="function">setName</span>(e.target.value)} /&gt;;<br />
+          }<br /><br />
+          <span class="comment">// Child Component 2: Display Name</span><br />
+          <span class="keyword">function</span>
+          <span class="function">NameDisplay</span>({ name }) {<br />
+          &nbsp;&nbsp;<span class="keyword">return</span> &lt;h3&gt;Your Name:
+          {name}&lt;/h3&gt;;<br />
+          }<br /><br />
+          <span class="keyword">export</span>
+          <span class="keyword">default</span> FormHandler;
+        </div>
+
+        <div class="best-use">
+          <h4>🔹 How it works:</h4>
+          <ul>
+            <li>The parent component (FormHandler) manages the name state</li>
+            <li>
+              NameInput updates the name, and NameDisplay shows the updated name
+              in real time
+            </li>
+          </ul>
+          <p>
+            <strong>✅ Best Use Case:</strong> Forms where multiple components
+            need access to the same input value
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <h2>Key Benefits of Lifting State Up</h2>
+      <ul>
+        <li>
+          <strong>Single Source of Truth:</strong> State is managed in one
+          place, preventing inconsistencies
+        </li>
+        <li>
+          <strong>Easier Debugging:</strong> State changes are centralized and
+          predictable
+        </li>
+        <li>
+          <strong>Better Component Reusability:</strong> Child components remain
+          pure and focused
+        </li>
+        <li>
+          <strong>Improved Data Flow:</strong> Unidirectional data flow makes
+          the application easier to understand
+        </li>
+      </ul>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>React Context API Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Custom styles for code blocks */
+      pre {
+        white-space: pre-wrap;
+        word-wrap: break-word;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-gray-50 text-gray-800 font-sans leading-relaxed max-w-4xl mx-auto p-5"
+  >
+    <header class="mb-10 text-center">
+      <h1 class="text-4xl font-bold text-indigo-700 mb-4">
+        React Context API Guide
+      </h1>
+      <p class="text-lg text-gray-600">
+        Master global state management in React
+      </p>
+    </header>
+
+    <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+      <h2 class="text-2xl font-semibold text-indigo-600 mb-4 border-b pb-2">
+        What is a Context in React?
+      </h2>
+      <p class="mb-4 text-gray-700">
+        A context in React is like a global store that holds data and makes it
+        available to all components in the app without manually passing props at
+        every level.
+      </p>
+
+      <div class="bg-indigo-50 border-l-4 border-indigo-500 p-4 mb-6 rounded">
+        <strong class="text-indigo-700 font-medium"
+          >Think of context as a "central data hub" for your React
+          application.</strong
+        >
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+      <h2 class="text-2xl font-semibold text-indigo-600 mb-4 border-b pb-2">
+        Real-Life Example 🏡
+      </h2>
+      <div class="bg-indigo-50 border-l-4 border-indigo-500 p-4 mb-4 rounded">
+        <strong class="text-indigo-700 font-medium"
+          >Imagine you live in a house with multiple rooms.</strong
+        >
+      </div>
+      <ul class="list-disc pl-5 mb-6 space-y-2">
+        <li class="text-gray-700">
+          Instead of passing a water bottle (props) from one person to another
+          (component to component),
+        </li>
+        <li class="text-gray-700">
+          You install a water dispenser (context) in the kitchen, so everyone in
+          the house can get water easily.
+        </li>
+      </ul>
+      <div class="bg-indigo-50 border-l-4 border-indigo-500 p-4 mb-4 rounded">
+        <strong class="text-indigo-700 font-medium">
+          React Context API works the same way:
+        </strong>
+      </div>
+      <ul class="list-disc pl-5 mb-2 space-y-2">
+        <li class="text-gray-700">
+          Instead of passing data manually (props drilling),
+        </li>
+        <li class="text-gray-700">
+          You store the data in context and let components access it directly
+        </li>
+      </ul>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+      <h2 class="text-2xl font-semibold text-indigo-600 mb-4 border-b pb-2">
+        What is React Context API?
+      </h2>
+      <p class="mb-4 text-gray-700">
+        React Context API is a way to manage global state in a React
+        application. It helps pass data through the component tree without
+        needing to use props at every level.
+      </p>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+      <h2 class="text-2xl font-semibold text-indigo-600 mb-4 border-b pb-2">
+        Why Use Context API?
+      </h2>
+      <ul class="list-disc pl-5 space-y-2">
+        <li class="text-gray-700">
+          Avoids prop drilling (passing props manually through multiple
+          components).
+        </li>
+        <li class="text-gray-700">
+          Makes state management cleaner and more organized.
+        </li>
+        <li class="text-gray-700">
+          Alternative to state management libraries like Redux for simpler use
+          cases.
+        </li>
+      </ul>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+      <h2 class="text-2xl font-semibold text-indigo-600 mb-4 border-b pb-2">
+        Context API Control Flow
+      </h2>
+      <ol class="list-decimal pl-5 space-y-4">
+        <li class="text-gray-700">
+          <strong class="font-medium text-indigo-600">Creating Context:</strong>
+          Use
+          <code class="bg-gray-100 px-2 py-1 rounded text-sm font-mono"
+            >createContext()</code
+          >
+          to create a new context.
+        </li>
+        <li class="text-gray-700">
+          <strong class="font-medium text-indigo-600"
+            >Providing Context:</strong
+          >
+          Wrap components with
+          <code class="bg-gray-100 px-2 py-1 rounded text-sm font-mono"
+            >Context.Provider</code
+          >
+          to pass data.
+          <ul class="list-disc pl-5 mt-2 space-y-2">
+            <li class="text-gray-700">
+              To provide this data(context data), you wrap the part of your
+              app(component) that needs access to it with a Context.Provider.
+            </li>
+          </ul>
+        </li>
+        <li class="text-gray-700">
+          <strong class="font-medium text-indigo-600"
+            >Consuming Context:</strong
+          >
+          Use
+          <code class="bg-gray-100 px-2 py-1 rounded text-sm font-mono"
+            >useContext()</code
+          >
+          in child components to access context values.
+        </li>
+      </ol>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+      <h2 class="text-2xl font-semibold text-indigo-600 mb-6 border-b pb-2">
+        Syntax & Implementation
+      </h2>
+
+      <div class="mb-8">
+        <h3 class="text-xl font-semibold text-indigo-500 mb-3">
+          1. Creating Context
+        </h3>
+        <div class="bg-indigo-50 border-l-4 border-indigo-500 p-4 mb-4 rounded">
+          <strong class="text-indigo-700 font-medium"
+            >Before using Context, you need to create one using
+            createContext().</strong
+          >
+        </div>
+        <pre
+          class="bg-gray-800 text-gray-100 p-4 rounded-lg overflow-x-auto mb-4"
+        >
+<code class="text-sm font-mono">
+import { createContext } from "react";
+
+// Step 1: Create a Context
+const CounterContext = createContext();
+
+export default CounterContext;
+</code>
+        </pre>
+        <ul class="list-disc pl-5 space-y-2">
+          <li class="text-gray-700">
+            This creates a new context named CounterContext.
+          </li>
+          <li class="text-gray-700">
+            👉 It will be used to store and share data across components.
+          </li>
+        </ul>
+      </div>
+
+      <div class="mb-8">
+        <h3 class="text-xl font-semibold text-indigo-500 mb-3">
+          2. Providing Context
+        </h3>
+        <p class="mb-3 text-gray-700">
+          The Provider in React Context API (Context.Provider) is responsible
+          for passing data (state, functions, or any value) down to child
+          components.
+        </p>
+        <p class="mb-4 text-gray-700">
+          It acts like a global distributor of data, allowing all nested
+          components to access the values without prop drilling.
+        </p>
+        <pre
+          class="bg-gray-800 text-gray-100 p-4 rounded-lg overflow-x-auto mb-4"
+        >
+<code class="text-sm font-mono">
+import { useState } from "react";
+import CounterContext from "./CounterContext";
+
+const CounterProvider = ({ children }) => {
+  const [count, setCount] = useState(0); // Global state
+
+  return (
+    &lt;CounterContext.Provider value={{ count, setCount }}&gt;
+      {children}  {/* This renders whatever was wrapped inside CounterProvider */}
+    &lt;/CounterContext.Provider&gt;
+  );
+};
+
+export default CounterProvider;
+</code>
+        </pre>
+      </div>
+
+      <div class="mb-8">
+        <h2 class="text-xl font-semibold text-indigo-600 mb-3">
+          How the Provider Works?
+        </h2>
+        <ul class="list-disc pl-5 space-y-2">
+          <li class="text-gray-700">
+            You wrap your components inside the Provider.
+          </li>
+          <li class="text-gray-700">
+            You pass a value prop to the Provider, which contains the data you
+            want to share.
+          </li>
+          <li class="text-gray-700">
+            All child components inside the Provider can access this data using
+            useContext().
+          </li>
+        </ul>
+      </div>
+
+      <div class="mb-8">
+        <h3 class="text-xl font-semibold text-indigo-500 mb-3">
+          3. Consuming Context
+        </h3>
+        <p class="mb-3 text-gray-700">
+          Now, let's access the context values inside a nested component.
+        </p>
+        <pre
+          class="bg-gray-800 text-gray-100 p-4 rounded-lg overflow-x-auto mb-4"
+        >
+<code class="text-sm font-mono">
+import { useContext } from "react";
+import CounterContext from "./CounterContext";
+
+const CounterDisplay = () => {
+  const { count, setCount } = useContext(CounterContext);
+
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;Count: {count}&lt;/h2&gt;
+      &lt;button onClick={() => setCount(count + 1)}&gt;Increment&lt;/button&gt;
+    &lt;/div&gt;
+  );
+};
+
+export default CounterDisplay;
+</code>
+        </pre>
+        <ul class="list-disc pl-5 space-y-2">
+          <li class="text-gray-700">
+            useContext(CounterContext) lets the component access count and
+            setCount without prop drilling.
+          </li>
+          <li class="text-gray-700">
+            👉 Clicking the button updates the global state stored in
+            CounterProvider.
+          </li>
+        </ul>
+      </div>
+      <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+        <h2 class="text-2xl font-semibold text-indigo-600 mb-6 border-b pb-2">
+          Syntax & Implementation
+        </h2>
+
+        <!-- Previous sections (Creating Context, Providing Context, Consuming Context) remain the same -->
+
+        <div class="mb-6">
+          <h3 class="text-xl font-semibold text-indigo-500 mb-3">
+            4. Providing Components to Context
+          </h3>
+          <p class="mb-3 text-gray-700">
+            Here's how to wrap components with a Provider and consume the
+            context in child components:
+          </p>
+
+          <div class="space-y-4">
+            <div>
+              <h4 class="font-medium text-gray-700 mb-2">
+                App.js - Provider Setup
+              </h4>
+              <pre
+                class="bg-gray-800 text-gray-100 p-4 rounded-lg overflow-x-auto"
+              >
+      <code class="text-sm font-mono">
+      import { ThemeProvider } from './context/ThemeContext';
+      
+      function App() {
+        return (
+          &lt;ThemeProvider&gt;
+            &lt;div className="App"&gt;
+              &lt;h1&gt;🌗 Theme Toggler Example&lt;/h1&gt;
+              &lt;ThemeToggler /&gt;
+            &lt;/div&gt;
+          &lt;/ThemeProvider&gt;
+        );
+      }
+      </code>
+              </pre>
+            </div>
+
+            <div class="bg-indigo-50 border-l-4 border-indigo-500 p-4 rounded">
+              <p class="text-indigo-700 font-medium">
+                Any component inside ThemeProvider (like ThemeToggler) can
+                access the context values.
+              </p>
+            </div>
+
+            <div>
+              <h4 class="font-medium text-gray-700 mb-2">
+                ThemeToggler.js - Consuming Context
+              </h4>
+              <pre
+                class="bg-gray-800 text-gray-100 p-4 rounded-lg overflow-x-auto"
+              >
+      <code class="text-sm font-mono">
+      import { useTheme } from "../context/ThemeContext";
+      
+      const ThemeToggler = () => {
+        const { theme, toggleTheme } = useTheme();
+      
+        return (
+          &lt;div className="theme-toggler"&gt;
+            &lt;p&gt;Current Theme: &lt;strong&gt;{theme}&lt;/strong&gt;&lt;/p&gt;
+            &lt;button 
+              onClick={toggleTheme}
+              className="px-4 py-2 bg-blue-500 text-white rounded"
+            &gt;
+              Toggle Theme
+            &lt;/button&gt;
+          &lt;/div&gt;
+        );
+      };
+      
+      export default ThemeToggler;
+      </code>
+              </pre>
+            </div>
+          </div>
+
+          <ul class="list-disc pl-5 space-y-2 mt-4">
+            <li class="text-gray-700">
+              The
+              <code class="bg-gray-100 px-1 py-0.5 rounded text-xs font-mono"
+                >useTheme</code
+              >
+              hook provides access to the context values
+            </li>
+            <li class="text-gray-700">
+              The button click triggers the
+              <code class="bg-gray-100 px-1 py-0.5 rounded text-xs font-mono"
+                >toggleTheme</code
+              >
+              function from context
+            </li>
+            <li class="text-gray-700">
+              No prop drilling needed - components get direct access to shared
+              state
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+      <h2 class="text-2xl font-semibold text-indigo-600 mb-4 border-b pb-2">
+        Best Practices
+      </h2>
+      <ul class="list-disc pl-5 space-y-2">
+        <li class="text-gray-700">
+          Use context for truly global state (e.g., user authentication, theme,
+          language settings).
+        </li>
+        <li class="text-gray-700">
+          Don't use context for local component state (use
+          <code class="bg-gray-100 px-2 py-1 rounded text-sm font-mono"
+            >useState</code
+          >
+          instead).
+        </li>
+        <li class="text-gray-700">
+          Combine Context API with reducers (<code
+            class="bg-gray-100 px-2 py-1 rounded text-sm font-mono"
+            >useReducer</code
+          >) for complex state logic.
+        </li>
+      </ul>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+      <h2 class="text-2xl font-semibold text-indigo-600 mb-4 border-b pb-2">
+        Comparison with Redux
+      </h2>
+      <div class="overflow-x-auto">
+        <table class="min-w-full bg-white border border-gray-200 rounded-lg">
+          <thead class="bg-gray-100">
+            <tr>
+              <th
+                class="py-3 px-4 border-b text-left font-semibold text-gray-700"
+              >
+                Feature
+              </th>
+              <th
+                class="py-3 px-4 border-b text-left font-semibold text-gray-700"
+              >
+                Context API
+              </th>
+              <th
+                class="py-3 px-4 border-b text-left font-semibold text-gray-700"
+              >
+                Redux
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="hover:bg-gray-50">
+              <td class="py-3 px-4 border-b text-gray-700">Setup Complexity</td>
+              <td class="py-3 px-4 border-b text-gray-700">
+                Simple, minimal boilerplate
+              </td>
+              <td class="py-3 px-4 border-b text-gray-700">
+                More complex with actions & reducers
+              </td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+              <td class="py-3 px-4 border-b text-gray-700">Performance</td>
+              <td class="py-3 px-4 border-b text-gray-700">
+                Efficient for small apps
+              </td>
+              <td class="py-3 px-4 border-b text-gray-700">
+                Better for large-scale applications
+              </td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+              <td class="py-3 px-4 border-b text-gray-700">Data Flow</td>
+              <td class="py-3 px-4 border-b text-gray-700">
+                Propagates via Provider
+              </td>
+              <td class="py-3 px-4 border-b text-gray-700">
+                Uses actions and reducers
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+      <h2 class="text-2xl font-semibold text-indigo-600 mb-4 border-b pb-2">
+        Custom Hook
+      </h2>
+      <div class="bg-blue-50 border-l-4 border-blue-500 p-4 mb-4 rounded">
+        <pre class="bg-gray-800 text-gray-100 p-4 rounded-lg overflow-x-auto">
+<code class="text-sm font-mono">
+🧠 Problem:
+In every component, you're repeating this:
+
+import { useContext } from "react";
+import CounterContext from "./CounterContext";
+
+const { count, setCount } = useContext(CounterContext);
+
+You want to avoid writing this again and again.
+
+✅ Solution: Create a Custom Hook
+
+Create a new file called:
+📄 useCounter.js (or useCounterContext.js — your choice)
+
+Contents of useCounter.js:
+
+import { useContext } from "react";
+import CounterContext from "./CounterContext";
+
+const useCounter = () => {
+  const context = useContext(CounterContext);
+
+  if (!context) {
+    throw new Error("useCounter must be used within a CounterProvider");
+  }
+
+  return context;
+};
+
+export default useCounter;
+
+🪄 How to use it in any component:
+
+Instead of this:
+
+import { useContext } from "react";
+import CounterContext from "./CounterContext";
+
+const { count, setCount } = useContext(CounterContext);
+
+Just do this:
+
+import useCounter from "./useCounter";
+
+const MyComponent = () => {
+  const { count, setCount } = useCounter();
+
+  return (
+    &lt;div&gt;
+      &lt;p&gt;Count is: {count}&lt;/p&gt;
+      &lt;button onClick={() => setCount(count + 1)}&gt;Increment&lt;/button&gt;
+    &lt;/div&gt;
+  );
+};
+
+📦 Recap:
+
+🧩 Part            ✅ Purpose
+----------------------------------------------------
+CounterContext     Holds the actual context object
+CounterProvider    Wraps children and provides state
+useCounter()       Custom hook to access context easily
+</code>
+        </pre>
+      </div>
+    </div>
+  </body>
+</html>

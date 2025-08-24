@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React State vs Props</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; margin: 20px; }
+        h1, h2 { color: #333; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        table, th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+        th { background: #f4f4f4; }
+        pre { background: #f4f4f4; padding: 10px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>State vs Props in React</h1>
+    
+    <h2>1. Definition</h2>
+    <h3>State</h3>
+    <p><strong>Definition:</strong> State is a built-in React object used to store dynamic data within a component. It is mutable and can be updated using <code>useState</code> (functional components) or <code>setState</code> (class components).</p>
+    
+    <h3>Props</h3>
+    <p><strong>Definition:</strong> Props (short for properties) are read-only inputs used to pass data from a parent to a child component. They cannot be modified by the child.</p>
+    
+    <h2>2. Key Differences</h2>
+    <table>
+        <tr>
+            <th>Aspect</th>
+            <th>State</th>
+            <th>Props</th>
+        </tr>
+        <tr>
+            <td>Mutability</td>
+            <td>Mutable (can be updated using <code>setState</code> or <code>useState</code>).</td>
+            <td>Immutable (cannot be modified by the child component).</td>
+        </tr>
+        <tr>
+            <td>Ownership</td>
+            <td>Managed by the component itself.</td>
+            <td>Passed down from parent to child.</td>
+        </tr>
+        <tr>
+            <td>Purpose</td>
+            <td>Used for dynamic data that changes over time.</td>
+            <td>Used for passing data or configurations to child components.</td>
+        </tr>
+    </table>
+    
+    <h2>3. When to Use State</h2>
+    <h3>Managing Internal Component Data</h3>
+    <pre>
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <div>
+      <p>Count: {count}</p>
+      <button onClick={() => setCount(count + 1)}>Increment</button>
+    </div>
+  );
+}
+    </pre>
+    
+    <h3>Handling User Interactions</h3>
+    <pre>
+function Form() {
+  const [name, setName] = useState('');
+
+  return (
+    <form>
+      <input type="text" value={name} onChange={(e) => setName(e.target.value)} />
+      <p>Hello, {name}!</p>
+    </form>
+  );
+}
+    </pre>
+    
+    <h2>4. When to Use Props</h2>
+    <h3>Passing Data from Parent to Child</h3>
+    <pre>
+function Parent() {
+  return <Child name="John" />;
+}
+
+function Child(props) {
+  return <p>Hello, {props.name}!</p>;
+}
+    </pre>
+    
+    <h3>Configuring Reusable Components</h3>
+    <pre>
+function Button({ text, onClick }) {
+  return <button onClick={onClick}>{text}</button>;
+}
+
+function App() {
+  return <Button text="Click Me" onClick={() => alert('Button clicked!')} />;
+}
+    </pre>
+    
+    <h2>5. Example Combining State and Props</h2>
+    <pre>
+function Parent() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <div>
+      <p>Parent Count: {count}</p>
+      <Child count={count} onIncrement={() => setCount(count + 1)} />
+    </div>
+  );
+}
+
+function Child({ count, onIncrement }) {
+  return (
+    <div>
+      <p>Child Count: {count}</p>
+      <button onClick={onIncrement}>Increment</button>
+    </div>
+  );
+}
+    </pre>
+    
+    <h2>6. Summary</h2>
+    <table>
+        <tr>
+            <th>Aspect</th>
+            <th>State</th>
+            <th>Props</th>
+        </tr>
+        <tr>
+            <td>Purpose</td>
+            <td>Manage internal component data.</td>
+            <td>Pass data from parent to child.</td>
+        </tr>
+        <tr>
+            <td>Mutability</td>
+            <td>Mutable (can be updated).</td>
+            <td>Immutable (read-only).</td>
+        </tr>
+        <tr>
+            <td>Ownership</td>
+            <td>Owned by the component.</td>
+            <td>Owned by the parent component.</td>
+        </tr>
+        <tr>
+            <td>When to Use</td>
+            <td>For dynamic data, user interactions, or UI updates.</td>
+            <td>For passing data or configuring child components.</td>
+        </tr>
+    </table>
+
+    <p>By understanding state and props, you can effectively manage data flow in React applications.</p>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React Router Complete Notes</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; padding: 20px; }
+        h1, h2, h3 { color: #333; }
+        code { background: #f4f4f4; padding: 3px; border-radius: 5px; }
+        pre { background: #f4f4f4; padding: 10px; border-radius: 5px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <h1>React Router Complete Notes</h1>
+    
+    <h2>1. What is React Router?</h2>
+    <p><strong>React Router</strong> is a library for handling navigation in React applications. It enables Single Page Applications (SPA) to update the URL and render different components without reloading the page.</p>
+
+    <h2>2. Installing React Router</h2>
+    <p>To use React Router, install it using npm:</p>
+    <pre><code>npm install react-router-dom</code></pre>
+    
+    <h2>3. Basic Routing</h2>
+    <p>Routing allows switching between different pages/components.</p>
+    <pre><code>import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+function App() {
+    return (
+        <BrowserRouter>
+            <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/about" element={<About />} />
+                <Route path="/contact" element={<Contact />} />
+            </Routes>
+        </BrowserRouter>
+    );
+}
+</code></pre>
+
+    <h2>4. Navigation using Link and NavLink</h2>
+    <p><strong>&lt;Link&gt;</strong> replaces &lt;a&gt; to prevent full-page reloads.</p>
+    <pre><code>import { Link } from "react-router-dom";
+
+<Link to="/about">About</Link>
+</code></pre>
+
+    <h2>5. Dynamic Routing (URL Parameters)</h2>
+    <p>Allows passing dynamic values in the URL.</p>
+    <pre><code>import { useParams } from "react-router-dom";
+
+function UserProfile() {
+    const { username } = useParams();
+    return <h1>Profile of {username}</h1>;
+}
+</code></pre>
+
+    <h2>6. Nested Routes</h2>
+    <p>Allows grouping multiple routes inside a parent component.</p>
+    <pre><code>import { Outlet } from "react-router-dom";
+
+function Dashboard() {
+    return (
+        <div>
+            <h1>Dashboard</h1>
+            <Outlet />
+        </div>
+    );
+}
+</code></pre>
+
+    <h2>7. Redirecting and Navigation</h2>
+    <p>Use <strong>useNavigate()</strong> to redirect users programmatically.</p>
+    <pre><code>import { useNavigate } from "react-router-dom";
+
+const Login = () => {
+    const navigate = useNavigate();
+    
+    function handleLogin() {
+        navigate("/dashboard");
+    }
+    
+    return <button onClick={handleLogin}>Login</button>;
+};
+</code></pre>
+
+    <h2>8. Protected Routes (Authentication)</h2>
+    <p>Restrict access to certain pages.</p>
+    <pre><code>import { Navigate } from "react-router-dom";
+
+const ProtectedRoute = ({ user, children }) => {
+    return user ? children : <Navigate to="/login" />;
+};
+</code></pre>
+
+    <h2>9. Handling 404 Pages</h2>
+    <p>Catch undefined routes using a wildcard <code>*</code>.</p>
+    <pre><code><Route path="*" element={<NotFound />} /></code></pre>
+
+    <h2>10. Fetching Data on Route Change</h2>
+    <p>Using <strong>useEffect()</strong> to fetch data based on route params.</p>
+    <pre><code>import { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
+
+const CountryDetails = () => {
+    const { countryCode } = useParams();
+    const [country, setCountry] = useState(null);
+
+    useEffect(() => {
+        fetch(`https://restcountries.com/v3.1/alpha/${countryCode}`)
+            .then(res => res.json())
+            .then(([data]) => setCountry(data));
+    }, [countryCode]);
+
+    return country ? <h1>{country.name.common}</h1> : <p>Loading...</p>;
+};
+</code></pre>
+
+    <h2>11. Scroll Restoration</h2>
+    <p>Fix page scroll behavior when navigating.</p>
+    <pre><code>import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
+
+const ScrollToTop = () => {
+    const { pathname } = useLocation();
+
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, [pathname]);
+
+    return null;
+};
+</code></pre>
+
+    <h2>12. Lazy Loading Routes</h2>
+    <p>Optimize performance by loading components only when needed.</p>
+    <pre><code>import { lazy, Suspense } from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+const Home = lazy(() => import("./pages/Home"));
+const About = lazy(() => import("./pages/About"));
+
+const App = () => {
+    return (
+        <BrowserRouter>
+            <Suspense fallback={<h2>Loading...</h2>}>
+                <Routes>
+                    <Route path="/" element={<Home />} />
+                    <Route path="/about" element={<About />} />
+                </Routes>
+            </Suspense>
+        </BrowserRouter>
+    );
+};
+</code></pre>
+
+    <h2>Final Thoughts</h2>
+    <p>Mastering React Router helps in building scalable and efficient Single Page Applications (SPAs). Now, you can navigate, handle authentication, manage nested routes, and optimize performance with lazy loading!</p>
+</body>
+</html>

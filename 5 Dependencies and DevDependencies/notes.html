@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dependencies vs. DevDependencies</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-900 text-white p-8">
+    <div class="max-w-3xl mx-auto">
+      <h1 class="text-3xl font-bold mb-6 text-center">
+        Dependencies vs. DevDependencies
+      </h1>
+
+      <div class="space-y-6">
+        <div class="p-4 bg-gray-800 rounded-lg">
+          <h2 class="text-xl font-semibold">1. What are Dependencies?</h2>
+          <p class="text-gray-300">
+            Dependencies are packages required for the application to run in
+            production.
+          </p>
+          <p class="text-gray-300">Installation:</p>
+          <pre class="bg-gray-700 p-2 rounded">npm install package-name</pre>
+          <p class="text-gray-300">Example in <code>package.json</code>:</p>
+          <pre class="bg-gray-700 p-2 rounded">
+{
+  "dependencies": {
+    "react": "^18.2.0",
+    "axios": "^1.3.4"
+  }
+}</pre
+          >
+        </div>
+
+        <div class="p-4 bg-gray-800 rounded-lg">
+          <h2 class="text-xl font-semibold">2. What are DevDependencies?</h2>
+          <p class="text-gray-300">
+            DevDependencies are packages required only for development (e.g.,
+            testing, linting).
+          </p>
+          <p class="text-gray-300">Installation:</p>
+          <pre class="bg-gray-700 p-2 rounded">
+npm install package-name --save-dev</pre
+          >
+          <p class="text-gray-300">Example in <code>package.json</code>:</p>
+          <pre class="bg-gray-700 p-2 rounded">
+{
+  "devDependencies": {
+    "vite": "^4.1.0",
+    "eslint": "^8.34.0"
+  }
+}</pre
+          >
+        </div>
+
+        <div class="p-4 bg-gray-800 rounded-lg">
+          <h2 class="text-xl font-semibold">3. Key Differences</h2>
+          <table class="w-full border border-gray-600 text-gray-300">
+            <thead>
+              <tr class="bg-gray-700">
+                <th class="p-2">Feature</th>
+                <th class="p-2">Dependencies</th>
+                <th class="p-2">DevDependencies</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-t border-gray-600">
+                <td class="p-2">Purpose</td>
+                <td class="p-2">Needed to run the app</td>
+                <td class="p-2">Only for development tasks</td>
+              </tr>
+              <tr class="border-t border-gray-600">
+                <td class="p-2">Used in Production?</td>
+                <td class="p-2">✅ Yes</td>
+                <td class="p-2">❌ No</td>
+              </tr>
+              <tr class="border-t border-gray-600">
+                <td class="p-2">Example Packages</td>
+                <td class="p-2">react, axios, redux</td>
+                <td class="p-2">vite, eslint, jest</td>
+              </tr>
+              <tr class="border-t border-gray-600">
+                <td class="p-2">Install Command</td>
+                <td class="p-2">npm install package-name</td>
+                <td class="p-2">npm install package-name --save-dev</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="p-4 bg-gray-800 rounded-lg">
+          <h2 class="text-xl font-semibold">4. Installing Dependencies</h2>
+          <p class="text-gray-300">After cloning a project, run:</p>
+          <pre class="bg-gray-700 p-2 rounded">npm install</pre>
+          <p class="text-gray-300">To install only production dependencies:</p>
+          <pre class="bg-gray-700 p-2 rounded">npm install --production</pre>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React Core Concepts</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; padding: 20px; }
+        h1, h2 { color: #333; }
+        code { background: #f4f4f4; padding: 2px 5px; border-radius: 3px; }
+        pre { background: #f4f4f4; padding: 10px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>React Core Concepts</h1>
+    
+    <h2>1. React.createElement</h2>
+    <p><code>React.createElement()</code> is used to create React elements without JSX.</p>
+    <pre>
+const element = React.createElement(
+    'h1',
+    { className: 'greeting' },
+    'Hello, React!'
+);
+    </pre>
+    
+    <h2>2. ReactDOM.createRoot</h2>
+    <p><code>ReactDOM.createRoot()</code> is used to create a root container in React 18.</p>
+    <pre>
+const root = ReactDOM.createRoot(document.getElementById('root'));
+    </pre>
+    
+    <h2>3. Root.render</h2>
+    <p>The <code>render()</code> method is used to render React elements into the root.</p>
+    <pre>
+root.render(element);
+    </pre>
+    
+    <h2>4. JSX (JavaScript XML)</h2>
+    <p>JSX allows writing HTML-like syntax in JavaScript.</p>
+    <pre>
+const element = <h1 className="greeting">Hello, React!</h1>;
+    </pre>
+    
+    <h2>5. Components</h2>
+    <p>React components can be functional or class-based.</p>
+    <h3>Functional Component:</h3>
+    <pre>
+function Greeting() {
+    return <h1>Hello, React!</h1>;
+}
+    </pre>
+    
+    <h3>Class Component:</h3>
+    <pre>
+class Greeting extends React.Component {
+    render() {
+        return <h1>Hello, React!</h1>;
+    }
+}
+    </pre>
+    
+    <h2>6. Props</h2>
+    <p>Props are used to pass data to components.</p>
+    <pre>
+function Welcome(props) {
+    return <h1>Hello, {props.name}!</h1>;
+}
+    </pre>
+    
+    <h2>7. State</h2>
+    <p>State is used to manage component data.</p>
+    <pre>
+class Counter extends React.Component {
+    constructor(props) {
+        super(props);
+        this.state = { count: 0 };
+    }
+
+    render() {
+        return <h1>Count: {this.state.count}</h1>;
+    }
+}
+    </pre>
+    
+    <h2>8. useState Hook</h2>
+    <p>useState is used in functional components for state management.</p>
+    <pre>
+import { useState } from 'react';
+
+function Counter() {
+    const [count, setCount] = useState(0);
+    return <button onClick={() => setCount(count + 1)}>Count: {count}</button>;
+}
+    </pre>
+    
+    <h2>9. Rendering Lists</h2>
+    <p>Lists in React are rendered using <code>map()</code>.</p>
+    <pre>
+const numbers = [1, 2, 3, 4];
+const listItems = numbers.map(num => <li key={num}>{num}</li>);
+    </pre>
+    
+    <h2>10. React Events</h2>
+    <p>React events are similar to DOM events but use camelCase.</p>
+    <pre>
+function Button() {
+    function handleClick() {
+        alert('Button clicked!');
+    }
+    return <button onClick={handleClick}>Click Me</button>;
+}
+    </pre>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How to Create, Export, and Call a React Component</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+        margin: 20px;
+      }
+      h1,
+      h2 {
+        color: #333;
+      }
+      code {
+        background-color: #f4f4f4;
+        padding: 2px 5px;
+        border-radius: 3px;
+        font-family: monospace;
+      }
+      pre {
+        background-color: #f4f4f4;
+        padding: 10px;
+        border-radius: 5px;
+        overflow-x: auto;
+      }
+      .note {
+        background-color: #e3f2fd;
+        padding: 10px;
+        border-left: 4px solid #2196f3;
+        margin: 10px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Components</h1>
+    <h2>How to Create, Export, and Call a React Component</h2>
+    <p>
+      React components are independent, reusable building blocks in a React
+      application that define what gets displayed on the UI. They accept inputs
+      called props and return React elements describing the UI.
+    </p>
+    <h3>OR</h3>
+    <p>  <p>
+        A React component is a JavaScript function that returns JSX (JavaScript
+        XML).
+      </p></p>
+    <!-- Step 1: Create a Component -->
+    <h2>1. Create a Component</h2>
+  
+
+    <h3>Syntax</h3>
+    <pre><code>function MyComponent() {
+  return &lt;div&gt;Hello, World!&lt;/div&gt;;
+}</code></pre>
+
+    <h3>Example</h3>
+    <pre><code>// MyComponent.js
+function MyComponent() {
+  return &lt;div&gt;Hello, World!&lt;/div&gt;;
+}</code></pre>
+
+    <!-- Step 2: Export the Component -->
+    <h2>2. Export the Component</h2>
+    <p>To use the component in other files, you need to export it.</p>
+
+    <h3>Syntax</h3>
+    <pre><code>export default MyComponent;</code></pre>
+
+    <h3>Example</h3>
+    <pre><code>// MyComponent.js
+function MyComponent() {
+  return &lt;div&gt;Hello, World!&lt;/div&gt;;
+}
+
+export default MyComponent;</code></pre>
+
+    <!-- Step 3: Import and Call the Component -->
+    <h2>3. Import and Call the Component</h2>
+    <p>
+      To use the component in another file, import it and include it in your
+      JSX.
+    </p>
+
+    <h3>Syntax</h3>
+    <pre><code>import MyComponent from './MyComponent';</code></pre>
+
+    <h3>Example</h3>
+    <pre><code>// App.js
+import MyComponent from './MyComponent';
+
+function App() {
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Welcome to My App&lt;/h1&gt;
+      &lt;MyComponent /&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default App;</code></pre>
+
+    <!-- Full Example -->
+    <h2>Full Example</h2>
+    <p>
+      Here’s the complete code for creating, exporting, and calling a component:
+    </p>
+
+    <h3>MyComponent.js</h3>
+    <pre><code>function MyComponent() {
+  return &lt;div&gt;Hello, World!&lt;/div&gt;;
+}
+
+export default MyComponent;</code></pre>
+
+    <h3>App.js</h3>
+    <pre><code>import MyComponent from './MyComponent';
+
+function App() {
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Welcome to My App&lt;/h1&gt;
+      &lt;MyComponent /&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default App;</code></pre>
+
+    <div class="note">
+      <strong>Tip:</strong> Always ensure the file paths in your
+      <code>import</code> statements are correct.
+    </div>
+
+    <h2>Conclusion</h2>
+    <p>
+      Creating, exporting, and calling components is a fundamental part of React
+      development. By following these steps, you can build modular and reusable
+      components for your applications.
+    </p>
+  </body>
+</html>

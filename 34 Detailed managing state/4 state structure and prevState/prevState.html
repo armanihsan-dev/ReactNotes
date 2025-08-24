@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>React prevState Notes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body class="bg-gray-50 text-gray-800 font-sans p-6 max-w-4xl mx-auto">
+    <div class="bg-white rounded-lg shadow-md p-6">
+      <h1 class="text-3xl font-bold text-indigo-700 mb-6">
+        Understanding prevState in React
+      </h1>
+
+      <div class="mb-8">
+        <div class="bg-blue-50 p-4 rounded-lg mb-6 border-l-4 border-blue-400">
+          <h2 class="text-2xl font-semibold text-blue-700 mb-2">
+            What is prevState?
+          </h2>
+          <p class="mb-3">
+            When updating state in React, sometimes you need to update a value
+            based on its previous state. Since React's state updates are
+            asynchronous, you can't rely on the current state directly inside
+            setState.
+          </p>
+          <p>
+            Instead, you should use a function inside setState, where React
+            provides you with the previous state (often called prevState or
+            similar).
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 mb-8">
+          <div class="bg-red-50 p-4 rounded-lg border-l-4 border-red-400">
+            <h3 class="text-xl font-medium text-red-700 mb-2">
+              Example: Without prevState (Incorrect)
+            </h3>
+            <pre
+              class="bg-gray-800 text-gray-100 p-3 rounded-md overflow-x-auto text-sm mb-3"
+            >
+                        <code>
+const [count, setCount] = useState(0);
+function increase() {
+  setCount(count + 1);
+  setCount(count + 1); // Still adding 1 instead of 2
+}
+                        </code>
+                    </pre>
+            <div class="flex items-start">
+              <span class="text-red-500 mr-2 mt-1">🔴</span>
+              <p>
+                <span class="font-medium">Issue:</span> Since React batches
+                state updates, both setCount calls use the same old value of
+                count, so the count only increases by 1 instead of 2.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-green-50 p-4 rounded-lg border-l-4 border-green-400">
+            <h3 class="text-xl font-medium text-green-700 mb-2">
+              Correct Way: Using prevState
+            </h3>
+            <pre
+              class="bg-gray-800 text-gray-100 p-3 rounded-md overflow-x-auto text-sm mb-3"
+            >
+                        <code>
+const [count, setCount] = useState(0);
+function increase() {
+  setCount(prevCount => prevCount + 1); // Correct
+  setCount(prevCount => prevCount + 1); // Now correctly increases by 2
+}
+                        </code>
+                    </pre>
+            <div class="flex items-start">
+              <span class="text-green-500 mr-2 mt-1">✅</span>
+              <p>
+                <span class="font-medium">Fix:</span> React ensures each update
+                uses the latest state (prevCount), so the count correctly
+                increases by 2.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="bg-purple-50 p-4 rounded-lg mb-6 border-l-4 border-purple-400"
+        >
+          <h3 class="text-xl font-medium text-purple-700 mb-2">
+            How prevState Works Behind the Scenes
+          </h3>
+          <p class="mb-3">Think of it like this:</p>
+          <ul class="list-disc pl-5 space-y-2">
+            <li>React queues state updates</li>
+            <li>
+              If you update based on current state (<code
+                class="bg-gray-200 px-1 rounded"
+                >setCount(count + 1)</code
+              >), multiple updates may use the same old state
+            </li>
+            <li>
+              When you use prevState, React ensures each update works on the
+              latest state
+            </li>
+          </ul>
+        </div>
+
+        <div class="bg-indigo-50 p-4 rounded-lg mb-6">
+          <h3 class="text-xl font-medium text-indigo-700 mb-2">
+            Real-Life Example: Counter with prevState
+          </h3>
+          <pre
+            class="bg-gray-800 text-gray-100 p-3 rounded-md overflow-x-auto text-sm mb-4"
+          >
+                    <code>
+import { useState } from "react";
+
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  function increaseByFive() {
+    setCount(prevCount => prevCount + 1);
+    setCount(prevCount => prevCount + 1);
+    setCount(prevCount => prevCount + 1);
+    setCount(prevCount => prevCount + 1);
+    setCount(prevCount => prevCount + 1);
+  }
+
+  return (
+    &lt;div&gt;
+      &lt;p&gt;Count: {count}&lt;/p&gt;
+      &lt;button onClick={increaseByFive}&gt;Increase by 5&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default Counter;
+                    </code>
+                </pre>
+          <p class="text-indigo-700 font-medium">
+            Now, when you click the button, the count will increase by 5 as
+            expected!
+          </p>
+        </div>
+
+        <div class="bg-teal-50 p-4 rounded-lg border-l-4 border-teal-400">
+          <h3 class="text-xl font-medium text-teal-700 mb-2">Key Takeaways</h3>
+          <ul class="list-disc pl-5 space-y-2">
+            <li class="flex items-start">
+              <span class="text-teal-600 mr-2">✔</span>
+              <span
+                >Use prevState when updating state based on its previous
+                value</span
+              >
+            </li>
+            <li class="flex items-start">
+              <span class="text-teal-600 mr-2">✔</span>
+              <span
+                >State updates are asynchronous, so direct updates may not
+                reflect immediately</span
+              >
+            </li>
+            <li class="flex items-start">
+              <span class="text-teal-600 mr-2">✔</span>
+              <span
+                >Functional updates (prevState) ensure React works with the
+                latest state</span
+              >
+            </li>
+          </ul>
+          <div class="mt-4 text-center">
+            <span class="text-xl">🚀</span>
+            <span class="ml-2 text-gray-600"
+              >Let me know if you need more explanations!</span
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

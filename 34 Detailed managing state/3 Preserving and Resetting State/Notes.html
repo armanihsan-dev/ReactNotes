@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Preserving and Resetting State in React</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: '#3B82F6',
+              secondary: '#2563EB',
+              accent: '#93C5FD',
+              dark: '#1F2937',
+              light: '#F9FAFB',
+              success: '#10B981',
+              danger: '#EF4444',
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+          },
+        },
+      };
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style type="text/tailwindcss">
+      @layer components {
+        .code-block {
+          @apply bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto font-mono text-sm;
+        }
+        .keyword {
+          @apply text-blue-400;
+        }
+        .string {
+          @apply text-yellow-300;
+        }
+        .comment {
+          @apply text-green-500;
+        }
+        .tag {
+          @apply text-purple-400;
+        }
+        .function {
+          @apply text-yellow-200;
+        }
+        .prop {
+          @apply text-cyan-400;
+        }
+      }
+    </style>
+  </head>
+  <body class="font-sans bg-gray-50 text-gray-800 max-w-4xl mx-auto p-6">
+    <div class="mb-10">
+      <h1
+        class="text-3xl font-bold text-dark mb-2 pb-3 border-b-2 border-accent"
+      >
+        Preserving and Resetting State in React
+      </h1>
+
+      <div
+        class="bg-white rounded-xl shadow-md p-6 mb-8 border-l-4 border-primary"
+      >
+        <h2 class="text-2xl font-semibold text-dark mb-4">📌 Definition</h2>
+        <p class="mb-4">
+          React preserves or resets a component's state based on its position in
+          the UI tree and the
+          <span class="font-mono bg-gray-100 px-1.5 py-0.5 rounded">key</span>
+          attribute.
+        </p>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="bg-blue-50 p-5 rounded-lg">
+            <h3 class="text-xl font-semibold text-primary mb-3">
+              🔹 What is State Preservation?
+            </h3>
+            <p class="mb-3">
+              In React, state is preserved when a component stays in the same
+              place in the UI tree. This means that React remembers the
+              component's previous state even after re-renders.
+            </p>
+            <div class="bg-white p-4 rounded border border-blue-100">
+              <p class="font-medium">
+                1. State is preserved when a component stays in the same place
+                with the same type and key.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-purple-50 p-5 rounded-lg">
+            <h3 class="text-xl font-semibold text-pur-700 mb-3">
+              🔹 What is State Resetting?
+            </h3>
+            <p class="mb-3">
+              State resets when a component is removed and re-added or moved in
+              the UI tree. When React treats a component as a new instance, it
+              does not keep the old state.
+            </p>
+            <div class="bg-white p-4 rounded border border-purple-100">
+              <p class="font-medium">
+                2. State resets when a component is removed, moved, or gets a
+                different key because React treats it as a new instance.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+        <h2 class="text-2xl font-semibold text-dark mb-4">
+          🔹 Example Without key (State Resets)
+        </h2>
+        <p class="mb-4">Let's create two counter components:</p>
+        <ul class="list-disc pl-5 mb-4">
+          <li class="mb-1">
+            <span class="font-mono">Counter</span> and
+            <span class="font-mono">DifferentCounter</span>
+          </li>
+          <li>
+            When swapped, state resets because React sees them as new
+            components.
+          </li>
+        </ul>
+
+        <h3 class="text-xl font-medium text-dark mb-3">
+          📝 Code Without key (State Reset Issue)
+        </h3>
+        <div class="code-block mb-6">
+          <span class="keyword">import</span> React, { useState }
+          <span class="keyword">from</span>
+          <span class="string">"react"</span>;<br /><br />
+          <span class="keyword">function</span>
+          <span class="function">Counter</span>({ label }) {<br />
+          &nbsp;&nbsp;<span class="keyword">const</span> [count, setCount] =
+          <span class="function">useState</span>(<span class="prop">0</span
+          >);<br /><br />
+          &nbsp;&nbsp;<span class="keyword">return</span> (<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&lt;button
+          <span class="prop">onClick</span>={() =>
+          <span class="function">setCount</span>(count +
+          <span class="prop">1</span>)}&gt;<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{label}: {count}<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&lt;/button&gt;<br />
+          &nbsp;&nbsp;);<br />
+          }<br /><br />
+          <span class="keyword">function</span>
+          <span class="function">DifferentCounter</span>({ label }) {<br />
+          &nbsp;&nbsp;<span class="keyword">const</span> [count, setCount] =
+          <span class="function">useState</span>(<span class="prop">0</span
+          >);<br /><br />
+          &nbsp;&nbsp;<span class="keyword">return</span> (<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&lt;button
+          <span class="prop">onClick</span>={() =>
+          <span class="function">setCount</span>(count +
+          <span class="prop">1</span>)}&gt;<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{label} (Different): {count}<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&lt;/button&gt;<br />
+          &nbsp;&nbsp;);<br />
+          }<br /><br />
+          <span class="keyword">export</span>
+          <span class="keyword">default</span>
+          <span class="keyword">function</span>
+          <span class="function">App</span>() {<br />
+          &nbsp;&nbsp;<span class="keyword">const</span> [isSwapped,
+          setIsSwapped] = <span class="function">useState</span>(<span
+            class="prop"
+            >false</span
+          >);<br /><br />
+          &nbsp;&nbsp;<span class="keyword">return</span> (<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&lt;div&gt;<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;button
+          <span class="prop">onClick</span>={() =>
+          <span class="function">setIsSwapped</span
+          >(!isSwapped)}&gt;Swap&lt;/button&gt;<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div&gt;<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{isSwapped ? (<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;&gt;<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;DifferentCounter
+          <span class="prop">label</span>=<span class="string">"B"</span>
+          /&gt;<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;Counter
+          <span class="prop">label</span>=<span class="string">"A"</span>
+          /&gt;<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/&gt;<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;) : (<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;&gt;<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;Counter
+          <span class="prop">label</span>=<span class="string">"A"</span>
+          /&gt;<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;DifferentCounter
+          <span class="prop">label</span>=<span class="string">"B"</span>
+          /&gt;<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/&gt;<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)}<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;<br />
+          &nbsp;&nbsp;);<br />
+          }
+        </div>
+
+        <h3 class="text-xl font-medium text-dark mb-3">
+          🔸 What Happens Here?
+        </h3>
+        <div class="space-y-4 mb-6">
+          <div class="flex items-start">
+            <div
+              class="bg-gray-100 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0"
+            >
+              1
+            </div>
+            <div>
+              <p>Click A multiple times → Example state:</p>
+              <div class="bg-gray-100 p-3 rounded font-mono mt-2">
+                A: 3 B (Different): 0
+              </div>
+            </div>
+          </div>
+          <div class="flex items-start">
+            <div
+              class="bg-gray-100 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0"
+            >
+              2
+            </div>
+            <div>
+              <p>
+                Click Swap → React treats
+                <span class="font-mono">&lt;Counter /&gt;</span> and
+                <span class="font-mono">&lt;DifferentCounter /&gt;</span> as new
+                instances:
+              </p>
+              <div class="bg-gray-100 p-3 rounded font-mono mt-2">
+                B (Different): 0 A: 0
+                <span class="text-danger">❌ (State Reset)</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-start">
+            <div
+              class="bg-gray-100 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0"
+            >
+              3
+            </div>
+            <div>
+              <p>
+                The previous state is lost because React doesn't recognize them
+                as the same components.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+        <h2 class="text-2xl font-semibold text-dark mb-4">
+          🔹 Example With key (State is Preserved)
+        </h2>
+        <p class="mb-4">
+          To fix this, we add key attributes to ensure React correctly tracks
+          components.
+        </p>
+
+        <h3 class="text-xl font-medium text-dark mb-3">
+          📝 Code With key (State Preserved)
+        </h3>
+        <div class="code-block mb-6">
+          <span class="keyword">export</span>
+          <span class="keyword">default</span>
+          <span class="keyword">function</span>
+          <span class="function">App</span>() {<br />
+          &nbsp;&nbsp;<span class="keyword">const</span> [isSwapped,
+          setIsSwapped] = <span class="function">useState</span>(<span
+            class="prop"
+            >false</span
+          >);<br /><br />
+          &nbsp;&nbsp;<span class="keyword">return</span> (<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&lt;div&gt;<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;button
+          <span class="prop">onClick</span>={() =>
+          <span class="function">setIsSwapped</span
+          >(!isSwapped)}&gt;Swap&lt;/button&gt;<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div&gt;<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{isSwapped ? (<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;&gt;<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;DifferentCounter
+          <span class="prop">key</span>=<span class="string">"B"</span>
+          <span class="prop">label</span>=<span class="string">"B"</span>
+          /&gt;<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;Counter
+          <span class="prop">key</span>=<span class="string">"A"</span>
+          <span class="prop">label</span>=<span class="string">"A"</span>
+          /&gt;<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/&gt;<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;) : (<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;&gt;<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;Counter
+          <span class="prop">key</span>=<span class="string">"A"</span>
+          <span class="prop">label</span>=<span class="string">"A"</span>
+          /&gt;<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;DifferentCounter
+          <span class="prop">key</span>=<span class="string">"B"</span>
+          <span class="prop">label</span>=<span class="string">"B"</span>
+          /&gt;<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/&gt;<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)}<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&lt;/div&gt;<br />
+          &nbsp;&nbsp;);<br />
+          }
+        </div>
+
+        <h3 class="text-xl font-medium text-dark mb-3">🔸 Now What Happens?</h3>
+        <div class="space-y-4 mb-6">
+          <div class="flex items-start">
+            <div
+              class="bg-gray-100 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0"
+            >
+              1
+            </div>
+            <div>
+              <p>Click A multiple times → Example state:</p>
+              <div class="bg-gray-100 p-3 rounded font-mono mt-2">
+                A: 3 B (Different): 0
+              </div>
+            </div>
+          </div>
+          <div class="flex items-start">
+            <div
+              class="bg-gray-100 rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0"
+            >
+              2
+            </div>
+            <div>
+              <p>
+                Click Swap → State is preserved!
+                <span class="text-success">✅</span>
+              </p>
+              <div class="bg-gray-100 p-3 rounded font-mono mt-2">
+                B (Different): 0 A: 3
+                <span class="text-success">✅ (State Saved)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="text-xl font-medium text-dark mb-3">
+          🔹 How Does key Preserve State?
+        </h3>
+        <div class="grid md:grid-cols-2 gap-6 mb-6">
+          <div class="bg-red-50 p-5 rounded-lg">
+            <h4 class="text-lg font-semibold text-danger mb-3">
+              🔹 Without key:
+            </h4>
+            <ul class="list-disc pl-5 space-y-2">
+              <li>React only looks at the order of components.</li>
+              <li>
+                Since <span class="font-mono">&lt;Counter /&gt;</span> and
+                <span class="font-mono">&lt;DifferentCounter /&gt;</span> swap
+                places, React removes them and creates new ones, resetting
+                state.
+              </li>
+            </ul>
+          </div>
+          <div class="bg-green-50 p-5 rounded-lg">
+            <h4 class="text-lg font-semibold text-success mb-3">
+              🔹 With key:
+            </h4>
+            <ul class="list-disc pl-5 space-y-2">
+              <li>
+                React tracks components using their key, not just their
+                position.
+              </li>
+              <li>
+                Even after swapping, React remembers their state because the key
+                stays the same.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-md p-6">
+        <h2 class="text-2xl font-semibold text-dark mb-4">🔹 Key Takeaways</h2>
+        <div class="space-y-3 mb-6">
+          <div class="flex items-start">
+            <div
+              class="bg-primary text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0"
+            >
+              1
+            </div>
+            <div>
+              React preserves state if a component stays in the same place.
+            </div>
+          </div>
+          <div class="flex items-start">
+            <div
+              class="bg-primary text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0"
+            >
+              2
+            </div>
+            <div>
+              React resets state if a component is removed, replaced, or has a
+              different key.
+            </div>
+          </div>
+          <div class="flex items-start">
+            <div
+              class="bg-primary text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0"
+            >
+              3
+            </div>
+            <div>
+              Using key helps React track components and preserve their state.
+            </div>
+          </div>
+          <div class="flex items-start">
+            <div
+              class="bg-primary text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0"
+            >
+              4
+            </div>
+            <div>
+              If state resets unexpectedly, check if you are changing component
+              types or keys.
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-blue-50 p-5 rounded-lg">
+          <h3 class="text-xl font-semibold text-primary mb-3">
+            ✅ Final Thought
+          </h3>
+          <p class="mb-3">
+            If you ever see state resetting unexpectedly, check:
+          </p>
+          <ul class="list-disc pl-5 space-y-2">
+            <li>Are you using consistent key values?</li>
+            <li>Are components switching places without a key?</li>
+            <li>
+              Are you accidentally changing component types (Counter →
+              DifferentCounter)?
+            </li>
+          </ul>
+          <p class="mt-4 font-medium">
+            Now you fully understand preserving and resetting state in React!
+            🎯🚀
+          </p>
+          <p class="mt-2">Let me know if you have any doubts! 😊</p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

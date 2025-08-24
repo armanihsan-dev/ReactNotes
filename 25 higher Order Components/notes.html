@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>React HOCs Deep Dive</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      .gradient-bg {
+        background: linear-gradient(135deg, #6b73ff 0%, #000dff 100%);
+      }
+      .code-block {
+        font-family: 'Courier New', monospace;
+        background-color: #2d3748;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100 font-sans">
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+      <!-- Header -->
+      <header class="gradient-bg text-white rounded-xl p-6 mb-8 shadow-lg">
+        <h1 class="text-3xl font-bold">Higher-Order Components in React</h1>
+        <p class="mt-2 opacity-90">
+          Advanced pattern for component logic reuse
+        </p>
+      </header>
+
+      <!-- Main Content -->
+      <div class="space-y-8">
+        <!-- What is HOC Section -->
+        <section class="bg-white rounded-xl p-6 shadow-md">
+          <h2 class="text-2xl font-semibold text-blue-800 border-b pb-2 mb-4">
+            ✨ What is a Higher-Order Component?
+          </h2>
+          <p class="text-gray-700 mb-4">
+            A HOC is a function that takes a component and returns a new
+            component with enhanced functionality.
+          </p>
+          <div class="code-block rounded-lg p-4 text-green-300 overflow-x-auto">
+            <pre>
+const EnhancedComponent = higherOrderComponent(WrappedComponent);</pre
+            >
+          </div>
+        </section>
+
+        <!-- Basic Structure -->
+        <section class="bg-white rounded-xl p-6 shadow-md">
+          <h2 class="text-2xl font-semibold text-blue-800 border-b pb-2 mb-4">
+            🏗️ Basic HOC Structure
+          </h2>
+          <div class="code-block rounded-lg p-4 text-green-300 overflow-x-auto">
+            <pre>
+function withEnhancement(WrappedComponent) {
+  return class extends React.Component {
+    // Additional functionality/logic here
+    
+    render() {
+      // Pass through all props to the wrapped component
+      return &lt;WrappedComponent {...this.props} /&gt;;
+    }
+  }
+}</pre
+            >
+          </div>
+          <div class="bg-blue-50 p-4 rounded-lg mb-4">
+            <h3 class="font-bold text-blue-700 mb-2">How It Works:</h3>
+            <ol class="list-decimal pl-5 space-y-2">
+              <li>
+                <strong>Function That Takes a Component</strong> - Accepts a
+                <code>WrappedComponent</code> as parameter
+              </li>
+              <li>
+                <strong>Returns a New Component</strong> - Creates and returns a
+                new class component
+              </li>
+              <li>
+                <strong>Enhanced Functionality</strong> - Can add state,
+                lifecycle methods, or modify props
+              </li>
+              <li>
+                <strong>Renders Wrapped Component</strong> - Ultimately renders
+                the original component with enhanced capabilities
+              </li>
+            </ol>
+          </div>
+
+          <div class="bg-yellow-50 p-4 rounded-lg">
+            <h3 class="font-bold text-yellow-700 mb-2">Data Flow:</h3>
+            <p class="text-gray-700 font-mono">
+              Original Component → HOC Function → Enhanced Component
+            </p>
+          </div>
+        </section>
+
+        <!-- Use Cases -->
+        <section class="bg-white rounded-xl p-6 shadow-md">
+          <h2 class="text-2xl font-semibold text-blue-800 border-b pb-2 mb-4">
+            💼 Common Use Cases
+          </h2>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="bg-blue-50 p-4 rounded-lg">
+              <h3 class="font-bold text-blue-700 mb-2">1. Code Reuse</h3>
+              <p class="text-gray-700">
+                Share common functionality without repeating code
+              </p>
+            </div>
+            <div class="bg-blue-50 p-4 rounded-lg">
+              <h3 class="font-bold text-blue-700 mb-2">
+                2. Props Manipulation
+              </h3>
+              <p class="text-gray-700">Add, modify, or filter props</p>
+            </div>
+            <div class="bg-blue-50 p-4 rounded-lg">
+              <h3 class="font-bold text-blue-700 mb-2">3. State Abstraction</h3>
+              <p class="text-gray-700">Manage state separately</p>
+            </div>
+            <div class="bg-blue-50 p-4 rounded-lg">
+              <h3 class="font-bold text-blue-700 mb-2">4. Render Hijacking</h3>
+              <p class="text-gray-700">Control or modify rendering</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Examples -->
+        <section class="bg-white rounded-xl p-6 shadow-md">
+          <h2 class="text-2xl font-semibold text-blue-800 border-b pb-2 mb-4">
+            🔍 Detailed Examples
+          </h2>
+
+          <div class="mb-6">
+            <h3 class="text-xl font-semibold text-purple-700 mb-3">
+              1. Props Adding HOC
+            </h3>
+            <div
+              class="code-block rounded-lg p-4 text-green-300 overflow-x-auto"
+            >
+              <pre>
+function withExtraProps(WrappedComponent, extraProps) {
+  return function(props) {
+    return &lt;WrappedComponent {...props} {...extraProps} /&gt;;
+  };
+}
+
+const EnhancedComponent = withExtraProps(MyComponent, { importantValue: 42 });</pre
+              >
+            </div>
+          </div>
+
+          <div class="mb-6">
+            <h3 class="text-xl font-semibold text-purple-700 mb-3">
+              2. Data Fetching HOC
+            </h3>
+            <div
+              class="code-block rounded-lg p-4 text-green-300 overflow-x-auto"
+            >
+              <pre>
+function withDataFetching(url) {
+  return function(WrappedComponent) {
+    return class extends React.Component {
+      state = { data: [], loading: true, error: null };
+      
+      async componentDidMount() {
+        try {
+          const response = await fetch(url);
+          const data = await response.json();
+          this.setState({ data, loading: false });
+        } catch (error) {
+          this.setState({ error, loading: false });
+        }
+      }
+      
+      render() {
+        const { data, loading, error } = this.state;
+        
+        if (loading) return &lt;div&gt;Loading...&lt;/div&gt;;
+        if (error) return &lt;div&gt;Error: {error.message}&lt;/div&gt;;
+        
+        return &lt;WrappedComponent data={data} {...this.props} /&gt;;
+      }
+    };
+  };
+}</pre
+              >
+            </div>
+          </div>
+        </section>
+
+        <!-- Advanced Patterns -->
+        <section class="bg-white rounded-xl p-6 shadow-md">
+          <h2 class="text-2xl font-semibold text-blue-800 border-b pb-2 mb-4">
+            🚀 Advanced Patterns
+          </h2>
+
+          <div class="mb-6">
+            <h3 class="text-xl font-semibold text-purple-700 mb-3">
+              HOC Composition
+            </h3>
+            <div
+              class="code-block rounded-lg p-4 text-green-300 overflow-x-auto"
+            >
+              <pre>
+// Using compose utility
+const compose = (...hocs) => Component => 
+  hocs.reduceRight((acc, hoc) => hoc(acc), Component);
+
+const EnhancedComponent = compose(
+  withRouter,
+  withStyles(styles),
+  withAuth
+)(MyComponent);</pre
+              >
+            </div>
+          </div>
+
+          <div class="mb-6">
+            <h3 class="text-xl font-semibold text-purple-700 mb-3">
+              Forwarding Refs
+            </h3>
+            <div
+              class="code-block rounded-lg p-4 text-green-300 overflow-x-auto"
+            >
+              <pre>
+function withForwardedRef(WrappedComponent) {
+  return React.forwardRef((props, ref) => {
+    return &lt;WrappedComponent ref={ref} {...props} /&gt;;
+  });
+}</pre
+              >
+            </div>
+          </div>
+        </section>
+
+        <!-- Best Practices -->
+        <section class="bg-white rounded-xl p-6 shadow-md">
+          <h2 class="text-2xl font-semibold text-blue-800 border-b pb-2 mb-4">
+            ✅ Best Practices
+          </h2>
+          <ul class="list-disc pl-5 space-y-2 text-gray-700">
+            <li>
+              <span class="font-semibold"
+                >Don't mutate the original component</span
+              >
+              - Always return a new component
+            </li>
+            <li>
+              <span class="font-semibold">Pass unrelated props through</span> -
+              Spread remaining props
+            </li>
+            <li>
+              <span class="font-semibold">Maximize composability</span> - Keep
+              HOCs focused on single concern
+            </li>
+            <li>
+              <span class="font-semibold">Handle display names</span> - For
+              better debugging
+            </li>
+            <li>
+              <span class="font-semibold">Consider hook alternatives</span> -
+              For new code
+            </li>
+          </ul>
+        </section>
+
+        <!-- HOCs vs Hooks -->
+        <section class="bg-white rounded-xl p-6 shadow-md">
+          <h2 class="text-2xl font-semibold text-blue-800 border-b pb-2 mb-4">
+            🆚 HOCs vs. Hooks
+          </h2>
+          <div class="overflow-x-auto">
+            <table class="min-w-full bg-white">
+              <thead>
+                <tr class="bg-gray-100">
+                  <th class="py-2 px-4 border">Feature</th>
+                  <th class="py-2 px-4 border">HOCs</th>
+                  <th class="py-2 px-4 border">Hooks</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="py-2 px-4 border">Logic Reuse</td>
+                  <td class="py-2 px-4 border">Yes (wrapper components)</td>
+                  <td class="py-2 px-4 border">Yes (custom hooks)</td>
+                </tr>
+                <tr class="bg-gray-50">
+                  <td class="py-2 px-4 border">Component Nesting</td>
+                  <td class="py-2 px-4 border">Creates wrapper hierarchy</td>
+                  <td class="py-2 px-4 border">Flat structure</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-4 border">Learning Curve</td>
+                  <td class="py-2 px-4 border">
+                    Steeper (props collisions, refs)
+                  </td>
+                  <td class="py-2 px-4 border">Easier (direct access)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Conclusion -->
+        <section class="gradient-bg text-white rounded-xl p-6 shadow-lg">
+          <h2 class="text-2xl font-semibold border-b pb-2 mb-4">
+            🎯 Conclusion
+          </h2>
+          <p class="mb-4">
+            Higher-Order Components remain a powerful pattern in React,
+            especially for class components and certain advanced patterns.
+          </p>
+          <div class="bg-blue-900 bg-opacity-50 p-4 rounded-lg">
+            <p class="font-semibold">Key Takeaways:</p>
+            <ul class="list-disc pl-5 mt-2 space-y-1">
+              <li>
+                HOCs are functions that take components and return enhanced
+                components
+              </li>
+              <li>Great for cross-cutting concerns and logic reuse</li>
+              <li>Still valuable for legacy code and certain patterns</li>
+              <li>Consider hooks for new projects when possible</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>

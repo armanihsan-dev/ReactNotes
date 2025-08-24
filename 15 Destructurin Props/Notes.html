@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Destructuring Props in React - Notes</title>
+    <style>
+      body {
+        background-color: black;
+        color: white;
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0;
+      }
+      .container {
+        background-color: #111;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        max-width: 700px;
+      }
+      h2,
+      h3 {
+        border-bottom: 2px solid white;
+        padding-bottom: 5px;
+        margin-bottom: 15px;
+      }
+      ul {
+        list-style-type: disc;
+        padding-left: 20px;
+      }
+      li {
+        color: #aaa;
+        margin-bottom: 10px;
+        transition: color 0.3s;
+      }
+      li:hover {
+        color: white;
+      }
+      pre {
+        background: #222;
+        padding: 10px;
+        border-radius: 5px;
+        overflow-x: auto;
+      }
+      code {
+        color: #00ff00;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>📌 Destructuring Props in React</h2>
+      <p><strong>What is Prop Destructuring?</strong></p>
+      <p>
+        Prop destructuring is a way to extract specific properties from the
+        <code>props</code> object inside a React component. Instead of accessing
+        props with <code>props.propName</code>, you can unpack them directly,
+        making your code cleaner and more readable.
+      </p>
+
+      <h2>📌 Destructuring Props in Function Components</h2>
+      <h3>🔹 Without Destructuring</h3>
+      <pre>
+            <code>
+function User(props) {
+    return (
+        &lt;div&gt;
+            &lt;h1&gt;Name: {props.name}&lt;/h1&gt;
+            &lt;p&gt;Age: {props.age}&lt;/p&gt;
+        &lt;/div&gt;
+    );
+}
+            </code>
+        </pre>
+
+      <h3>🔹 With Destructuring Inside Function</h3>
+      <pre>
+            <code>
+function User(props) {
+    const { name, age } = props;
+    return (
+        &lt;div&gt;
+            &lt;h1&gt;Name: {name}&lt;/h1&gt;
+            &lt;p&gt;Age: {age}&lt;/p&gt;
+        &lt;/div&gt;
+    );
+}
+            </code>
+        </pre>
+
+      <h3>🔹 With Destructuring in Parameter</h3>
+      <pre>
+            <code>
+function User({ name, age }) {
+    return (
+        &lt;div&gt;
+            &lt;h1&gt;Name: {name}&lt;/h1&gt;
+            &lt;p&gt;Age: {age}&lt;/p&gt;
+        &lt;/div&gt;
+    );
+}
+            </code>
+        </pre>
+
+      <h2>📌 Destructuring Nested Props</h2>
+      <pre>
+            <code>
+function Profile({ user: { name, age, location } }) {
+    return (
+        &lt;div&gt;
+            &lt;h1&gt;Name: {name}&lt;/h1&gt;
+            &lt;p&gt;Age: {age}&lt;/p&gt;
+            &lt;p&gt;Location: {location}&lt;/p&gt;
+        &lt;/div&gt;
+    );
+}
+            </code>
+        </pre>
+
+      <h2>📌 Default Values in Destructuring</h2>
+      <pre>
+            <code>
+function Greeting({ message = "Hello, Guest!" }) {
+    return &lt;h1&gt;{message}&lt;/h1&gt;;
+}
+            </code>
+        </pre>
+
+      <h2>📌 Destructuring Props in Arrow Functions</h2>
+      <pre>
+            <code>
+const User = ({ name, age }) => (
+    &lt;div&gt;
+        &lt;h1&gt;Name: {name}&lt;/h1&gt;
+        &lt;p&gt;Age: {age}&lt;/p&gt;
+    &lt;/div&gt;
+);
+            </code>
+        </pre>
+
+      <h2>📌 Final Thoughts</h2>
+      <ul>
+        <li>
+          ✅ Prop destructuring makes your code cleaner and more readable.
+        </li>
+        <li>
+          ✅ You can destructure inside the function or directly in parameters.
+        </li>
+        <li>✅ Works with nested objects and can have default values.</li>
+        <li>✅ Best practice for clean and maintainable React code! 🚀</li>
+      </ul>
+    </div>
+  </body>
+</html>

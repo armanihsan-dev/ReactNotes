@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ReactJS Fragments - Complete Guide</title>
+    <style>
+      body {
+        background-color: black;
+        color: white;
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0;
+      }
+      .container {
+        background-color: #111;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        max-width: 700px;
+      }
+      h2,
+      h3 {
+        border-bottom: 2px solid white;
+        padding-bottom: 5px;
+        margin-bottom: 15px;
+      }
+      ul {
+        list-style-type: disc;
+        padding-left: 20px;
+      }
+      li {
+        color: #aaa;
+        margin-bottom: 10px;
+        transition: color 0.3s;
+      }
+      li:hover {
+        color: white;
+      }
+      pre {
+        background: #222;
+        padding: 10px;
+        border-radius: 5px;
+        overflow-x: auto;
+      }
+      code {
+        color: #00ff00;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>📌 ReactJS Fragments</h2>
+      <p><strong>Last Updated:</strong> 3 March, 2025</p>
+      <p>
+        ReactJS Fragments allow grouping multiple elements without adding an
+        extra node to the DOM. It enables returning multiple child elements from
+        a component without wrapping them in a parent container like a
+        <code>&lt;div&gt;</code>.
+      </p>
+
+      <h2>📌 Why Use React Fragments?</h2>
+      <ul>
+        <li>
+          <strong>Cleaner DOM Structure:</strong> Avoids redundant wrapper
+          elements.
+        </li>
+        <li>
+          <strong>Better Performance:</strong> Reduces extra nodes, improving
+          rendering speed.
+        </li>
+        <li>
+          <strong>Avoid Unnecessary Markup:</strong> Prevents unwanted
+          <code>&lt;div&gt;</code> elements.
+        </li>
+        <li>
+          <strong>Flexibility in Component Composition:</strong> Allows
+          returning multiple elements while maintaining React’s single parent
+          requirement.
+        </li>
+      </ul>
+
+      <h2>📌 Syntax</h2>
+      <pre>
+            <code>
+&lt;&gt;
+    &lt;h1&gt;Hello, World!&lt;/h1&gt;
+    &lt;p&gt;Welcome to the world of React!&lt;/p&gt;
+&lt;/&gt;
+            </code>
+        </pre>
+      <ul>
+        <li>
+          <code>&lt;h1&gt;Hello, World!&lt;/h1&gt;</code>: Creates a heading
+          element.
+        </li>
+        <li>
+          <code>&lt;p&gt;Welcome to the world of React!&lt;/p&gt;</code>:
+          Creates a paragraph element.
+        </li>
+        <li>
+          <code>&lt;&gt; ... &lt;/&gt;</code>: Fragments in React allow
+          returning multiple elements without adding extra nodes to the DOM.
+        </li>
+      </ul>
+
+      <h2>📌 How to Use React Fragments</h2>
+      <p>There are two ways to use React Fragments:</p>
+
+      <h3>🔹 Using Shorthand</h3>
+      <p>
+        The simplest and most common way to use fragments in React is the
+        shorthand syntax using empty tags <code>&lt;&gt;</code> and
+        <code>&lt;/&gt;</code>.
+      </p>
+      <pre>
+            <code>
+return (
+    &lt;&gt;
+        &lt;h1&gt;Title&lt;/h1&gt;
+        &lt;p&gt;Content&lt;/p&gt;
+    &lt;/&gt;
+);
+            </code>
+        </pre>
+
+      <h3>🔹 Using React.Fragment</h3>
+      <p>
+        Using <code>React.Fragment</code> directly provides extra functionality,
+        such as assigning keys when using fragments in lists.
+      </p>
+      <pre>
+            <code>
+return (
+    &lt;React.Fragment&gt;
+        &lt;h1&gt;Title&lt;/h1&gt;
+        &lt;p&gt;Content&lt;/p&gt;
+    &lt;/React.Fragment&gt;
+);
+            </code>
+        </pre>
+    </div>
+  </body>
+</html>

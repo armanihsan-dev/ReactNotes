@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JSX and babel</title>
+  </head>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      background-color: #f9f9f9;
+      color: #333;
+      padding: 20px;
+    }
+    h1 {
+      color: #2c3e50;
+    }
+    code {
+      background: #e8e8e8;
+      padding: 2px 4px;
+      border-radius: 4px;
+    }
+    pre {
+      background: #e8e8e8;
+      padding: 10px;
+      border-radius: 4px;
+      overflow-x: auto;
+    }
+  </style>
+  <body>
+    <h2 id="head"></h2>
+    <h1>What is JSX?</h1>
+    <p>
+      <strong>JSX</strong> (JavaScript XML) is a syntax extension for JavaScript
+      that looks similar to HTML. It is used in React to describe the UI
+      structure in a declarative way. JSX makes it easier to write and visualize
+      React components because it closely resembles HTML syntax.
+    </p>
+    <h2>Key Features of JSX:</h2>
+    <ul>
+      <li>
+        <strong>HTML-Like Syntax:</strong> Makes code more readable and
+        expressive.
+      </li>
+      <li>
+        <strong>Embeds JavaScript:</strong> You can use JavaScript expressions
+        inside JSX by wrapping them in curly braces <code>{}</code>.
+      </li>
+      <li>
+        <strong>Transforms into React Elements:</strong> JSX gets transpiled
+        into <code>React.createElement()</code> calls using Babel.
+      </li>
+    </ul>
+    <h2>Example of JSX:</h2>
+    <pre>
+  <code>const element = &lt;h1 className=&quot;title&quot;&gt;Hello, React!&lt;/h1&gt;;</code>
+    </pre>
+    <p>Transpiles to:</p>
+    <pre>
+  <code>const element = React.createElement('h1', { className: 'title' }, 'Hello, React!');</code>
+    </pre>
+
+    <h1>What is Babel?</h1>
+    <p>
+      <strong>Babel</strong> is a JavaScript compiler commonly used with React
+      to transpile modern JavaScript and JSX into code that browsers can
+      understand. Since JSX is not standard JavaScript, Babel transforms it into
+      JavaScript.
+    </p>
+
+    <h2>How Babel Works with JSX:</h2>
+    <ol>
+      <li>You write JSX in your React code.</li>
+      <li>
+        Babel converts it into standard JavaScript using the React-specific
+        preset <code>@babel/preset-react</code>.
+      </li>
+      <li>The browser executes the transformed code.</li>
+    </ol>
+
+    <h2>Example of Babel Transformation:</h2>
+    <p>Input JSX:</p>
+    <pre>
+  <code>const element = &lt;div&gt;Hello, JSX!&lt;/div&gt;;</code>
+    </pre>
+    <p>Transpiled Output:</p>
+    <pre>
+  <code>const element = React.createElement('div', null, 'Hello, JSX!');</code>
+    </pre>
+
+    <h2>Why Use Babel with React?</h2>
+    <ul>
+      <li>
+        <strong>Transforms JSX:</strong> Converts JSX into
+        <code>React.createElement()</code> calls.
+      </li>
+      <li>
+        <strong>Supports Modern JavaScript Features:</strong> Allows you to use
+        ES6+ features like arrow functions, destructuring, and
+        <code>async/await</code>.
+      </li>
+      <li>
+        <strong>Cross-Browser Compatibility:</strong> Ensures your code runs in
+        older browsers by transpiling modern syntax.
+      </li>
+    </ul>
+    <p>22:48 jsx and babel</p>
+  </body>
+</html>
